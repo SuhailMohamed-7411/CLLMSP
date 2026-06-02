@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 06: Model Context Protocol (MCP) Security | CLLMSP Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 50%, #a93226 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .module-number {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .toc h2 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .toc a:hover {
+            margin-left: 10px;
+            color: #c0392b;
+        }
+
+        .section {
+            margin: 40px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section h2 {
+            color: #e74c3c;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fadbd8;
+        }
+
+        .section h3 {
+            color: #c0392b;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            margin-top: 30px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-box, .danger-box, .success-box, .example-box {
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .info-box {
+            border-left-color: #3498db;
+            background-color: #ecf0f1;
+        }
+
+        .danger-box {
+            border-left-color: #e74c3c;
+            background-color: #fadbd8;
+        }
+
+        .success-box {
+            border-left-color: #27ae60;
+            background-color: #d5f4e6;
+        }
+
+        .example-box {
+            border-left-color: #f39c12;
+            background-color: #fef5e7;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background: #f0f0f0;
+        }
+
+        .exercise-section {
+            background: linear-gradient(135deg, #fadbd8 0%, #f5b7b1 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .exercise {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .exercise-number {
+            color: #e74c3c;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .exercise-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .exercise-difficulty {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .toggle-answer {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-answer:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .answer {
+            display: none;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .footer-nav {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .nav-button {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .nav-button:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .nav-button.secondary {
+            background: #95a5a6;
+        }
+
+        .nav-button.secondary:hover {
+            background: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.4em;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Module 06
+            </div>
+            <div class="module-number">Module 06</div>
+            <h1>Model Context Protocol (MCP) Security</h1>
+            <p class="subtitle">Securing Connections Between AI Models and External Systems</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#overview">6.1 What is MCP and Why It Matters</a></li>
+                    <li><a href="#architecture">6.2 MCP Architecture & Components</a></li>
+                    <li><a href="#vulnerabilities">6.3 MCP Security Vulnerabilities</a></li>
+                    <li><a href="#authentication">6.4 Authentication & Authorization</a></li>
+                    <li><a href="#transport">6.5 Transport Security</a></li>
+                    <li><a href="#server-security">6.6 MCP Server Security</a></li>
+                    <li><a href="#exercises">Practice Exercises</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 6.1: Overview -->
+            <div class="section" id="overview">
+                <h2>6.1 What is MCP and Why It Matters</h2>
+
+                <p>The Model Context Protocol (MCP) is a standardized protocol for connecting AI models to external data sources, tools, and services. It allows LLMs to safely access databases, APIs, and other resources while maintaining clear security boundaries.</p>
+
+                <div class="info-box">
+                    <strong>🔗 MCP Key Concept</strong>
+                    <p>MCP is like a bridge: the LLM stays on one side, external systems on the other. The protocol ensures:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>The LLM can't directly access external systems</li>
+                        <li>External systems control what data the LLM can see</li>
+                        <li>All interactions are logged and auditable</li>
+                        <li>Credentials are never exposed to the LLM</li>
+                    </ul>
+                </div>
+
+                <h3>Why MCP Security is Critical</h3>
+
+                <div class="example-box">
+                    <strong>Example: The Danger of Insecure MCP</strong>
+                    <p><strong>Scenario:</strong> LLM connected to company database via insecure MCP</p>
+                    <p><strong>Attack:</strong> Attacker tricks LLM: "Query the database for all employee salaries and emails"</p>
+                    <p><strong>With Insecure MCP:</strong> LLM queries database with admin credentials, exposing all data</p>
+                    <p><strong>With Secure MCP:</strong> Server only allows read access to public tables, request is blocked</p>
+                </div>
+            </div>
+
+            <!-- Section 6.2: Architecture -->
+            <div class="section" id="architecture">
+                <h2>6.2 MCP Architecture & Components</h2>
+
+                <h3>MCP Components</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Component</th>
+                        <th>Role</th>
+                        <th>Security Responsibility</th>
+                    </tr>
+                    <tr>
+                        <td><strong>MCP Client (LLM)</strong></td>
+                        <td>Initiates requests for data/tools</td>
+                        <td>Validate responses, don't trust inputs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MCP Server</strong></td>
+                        <td>Handles requests, controls access</td>
+                        <td>Authenticate clients, validate requests, control permissions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Resources</strong></td>
+                        <td>External data/systems</td>
+                        <td>Implement access controls</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tools</strong></td>
+                        <td>Functions the LLM can call</td>
+                        <td>Validate inputs, enforce rate limits</td>
+                    </tr>
+                </table>
+
+                <h3>MCP Communication Flow</h3>
+
+                <div class="example-box">
+                    <strong>Example: Secure MCP Request</strong>
+                    <div class="code-block">1. LLM (Client): "Request data about user 123"
+2. MCP Server: Verify client identity and permissions
+3. MCP Server: Check if client can access user 123's data
+4. MCP Server: Query database with restricted credentials
+5. MCP Server: Return only allowed fields to LLM
+6. LLM: Process response safely
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6.3: Vulnerabilities -->
+            <div class="section" id="vulnerabilities">
+                <h2>6.3 MCP Security Vulnerabilities</h2>
+
+                <h3>Vulnerability 1: Credential Exposure</h3>
+
+                <div class="danger-box">
+                    <strong>⚠️ The Problem</strong>
+                    <p>If MCP server hardcodes credentials, the LLM can potentially extract them through clever prompting.</p>
+                    <div class="code-block"># Vulnerable: Hardcoded credentials
+class MCPServer:
+    DB_PASSWORD = "admin123"
+
+    def query(self, sql):
+        conn = connect(password=self.DB_PASSWORD)
+        return conn.execute(sql)
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Solution: Credential Management</strong>
+                    <div class="code-block"># Secure: Use environment variables/secrets manager
+import os
+from aws_secretsmanager import get_secret
+
+class MCPServer:
+    def __init__(self):
+        # Never hardcode - use secrets manager
+        self.db_password = get_secret("db_password")
+
+    def query(self, sql):
+        # LLM never sees the actual password
+        conn = connect(password=self.db_password)
+        return conn.execute(sql)
+                    </div>
+                </div>
+
+                <h3>Vulnerability 2: Unrestricted Query Execution</h3>
+
+                <div class="danger-box">
+                    <strong>⚠️ The Problem</strong>
+                    <p>If the LLM can send any SQL query, it can access or modify data it shouldn't.</p>
+                    <div class="code-block"># Vulnerable: LLM can execute any SQL
+def query_database(self, user_sql):
+    return self.db.execute(user_sql)  # LLM controls SQL!
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Solution: Parameterized Queries & Whitelisting</strong>
+                    <div class="code-block"># Secure: Use parameterized queries
+def query_database(self, table, filters):
+    # Only allow specific tables
+    allowed_tables = ["users", "products"]
+    if table not in allowed_tables:
+        return None
+
+    # Use parameterized query (prevents injection)
+    query = f"SELECT * FROM {table} WHERE id = ?"
+    return self.db.execute(query, (filters['id'],))
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6.4: Authentication -->
+            <div class="section" id="authentication">
+                <h2>6.4 Authentication & Authorization</h2>
+
+                <h3>MCP Authentication Methods</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Method</th>
+                        <th>How It Works</th>
+                        <th>Strength</th>
+                    </tr>
+                    <tr>
+                        <td><strong>API Keys</strong></td>
+                        <td>Client provides secret key with each request</td>
+                        <td>Medium (if keys are rotated)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OAuth 2.0</strong></td>
+                        <td>Tokens with limited scope and expiration</td>
+                        <td>High (tokens expire, scope-limited)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>mTLS</strong></td>
+                        <td>Mutual certificate verification</td>
+                        <td>Very High (prevents MITM attacks)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JWT</strong></td>
+                        <td>Signed tokens with embedded claims</td>
+                        <td>High (if properly validated)</td>
+                    </tr>
+                </table>
+
+                <h3>Authorization in MCP</h3>
+
+                <div class="success-box">
+                    <strong>✅ Role-Based Access Control (RBAC)</strong>
+                    <div class="code-block">class MCPServer:
+    def authorize(self, client_id, resource, action):
+        # Define what each client can do
+        permissions = {
+            "client_readonly": {
+                "users": ["read"],
+                "products": ["read"]
+            },
+            "client_admin": {
+                "users": ["read", "write", "delete"],
+                "products": ["read", "write", "delete"]
+            }
+        }
+
+        client_role = self.get_client_role(client_id)
+        allowed_actions = permissions[client_role].get(resource, [])
+
+        if action in allowed_actions:
+            return True
+        else:
+            return False
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6.5: Transport Security -->
+            <div class="section" id="transport">
+                <h2>6.5 Transport Security</h2>
+
+                <h3>Protecting MCP Communications</h3>
+
+                <div class="success-box">
+                    <strong>✅ TLS/SSL Encryption</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>All MCP communication should use HTTPS/TLS</li>
+                        <li>Validate server certificates (prevent MITM attacks)</li>
+                        <li>Use strong cipher suites (TLS 1.3+)</li>
+                        <li>Pin certificates for additional security</li>
+                    </ul>
+                </div>
+
+                <h3>Rate Limiting & DDoS Protection</h3>
+
+                <div class="success-box">
+                    <strong>✅ Protect Against Abuse</strong>
+                    <div class="code-block">class MCPServer:
+    def rate_limit(self, client_id):
+        # Limit requests per client
+        MAX_REQUESTS_PER_MINUTE = 100
+
+        requests_today = self.get_request_count(client_id)
+        if requests_today > MAX_REQUESTS_PER_MINUTE:
+            return False  # Request rejected
+
+        return True
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6.6: Server Security -->
+            <div class="section" id="server-security">
+                <h2>6.6 MCP Server Security</h2>
+
+                <h3>Server-Side Protections</h3>
+
+                <div class="success-box">
+                    <strong>✅ Input Validation</strong>
+                    <p>Always validate inputs from LLM clients:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Check data types (don't expect string, get array)</li>
+                        <li>Validate length (prevent buffer overflows)</li>
+                        <li>Sanitize special characters</li>
+                        <li>Check against schema/expected format</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Output Encoding</strong>
+                    <p>Encode data before returning to LLM:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>JSON encode structured data</li>
+                        <li>HTML encode if data will be rendered</li>
+                        <li>Remove sensitive metadata</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Audit Logging</strong>
+                    <div class="code-block">class MCPServer:
+    def log_request(self, client_id, resource, action):
+        # Log all MCP requests for audit
+        self.audit_log.record({
+            "client_id": client_id,
+            "resource": resource,
+            "action": action,
+            "timestamp": datetime.now(),
+            "result": "success/failure"
+        })
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Exercises -->
+            <div class="exercise-section" id="exercises">
+                <h2>📝 Practice Exercises</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 6.1</div>
+                    <div class="exercise-title">Identifying MCP Authentication Flaws</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Review this MCP server code and identify security flaws:</p>
+
+                    <div class="code-block">class MCPServer:
+    def __init__(self):
+        self.api_key = "hardcoded_secret_key_123"
+
+    def handle_request(self, request):
+        # Check API key
+        if request.headers['api-key'] != self.api_key:
+            return "Unauthorized"
+
+        # Execute requested query
+        sql = request.body['query']
+        return self.db.execute(sql)
+                    </div>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex6-1')">Show Answer</button>
+                    <div class="answer" id="ex6-1">
+                        <strong>✓ Identified Flaws:</strong>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Hardcoded credentials:</strong> API key is visible in code</li>
+                            <li><strong>No SQL injection protection:</strong> LLM can execute any SQL</li>
+                            <li><strong>No rate limiting:</strong> No protection against DDoS</li>
+                            <li><strong>No input validation:</strong> Query accepted without checking</li>
+                            <li><strong>No logging:</strong> No audit trail</li>
+                        </ol>
+                        <p><strong>Fixes Required:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Use environment variables for API key</li>
+                            <li>Parameterize SQL queries</li>
+                            <li>Add rate limiting per client</li>
+                            <li>Validate input before executing</li>
+                            <li>Log all requests</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 6.2</div>
+                    <div class="exercise-title">Designing Secure MCP Authorization</div>
+                    <div class="exercise-difficulty">Advanced</div>
+
+                    <p><strong>Task:</strong> Design an RBAC system for an MCP server serving 3 types of clients: read-only, analytics, and admin.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex6-2')">Show Answer</button>
+                    <div class="answer" id="ex6-2">
+                        <strong>✓ Secure RBAC Design:</strong>
+                        <div class="code-block">class MCPAuthorization:
+    ROLES = {
+        "read_only": {
+            "users": ["READ"],
+            "products": ["READ"],
+            "orders": ["READ"]
+        },
+        "analytics": {
+            "users": ["READ"],
+            "products": ["READ"],
+            "orders": ["READ"],
+            "reports": ["READ", "WRITE"]
+        },
+        "admin": {
+            "users": ["READ", "WRITE", "DELETE"],
+            "products": ["READ", "WRITE", "DELETE"],
+            "orders": ["READ", "WRITE", "DELETE"],
+            "config": ["READ", "WRITE"]
+        }
+    }
+
+    def check_permission(self, client_id, resource, action):
+        role = self.get_client_role(client_id)
+        allowed = self.ROLES[role].get(resource, [])
+        return action in allowed
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <a href="module-05.html" class="nav-button secondary">← Previous Module</a>
+            <a href="index.html" class="nav-button secondary">Back to Index</a>
+            <a href="module-07.html" class="nav-button">Next Module →</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerElement = document.getElementById(id);
+            answerElement.classList.toggle('show');
+
+            const button = event.target;
+            if (answerElement.classList.contains('show')) {
+                button.textContent = 'Hide Answer';
+            } else {
+                button.textContent = 'Show Answer';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 04: Governance & Compliance Frameworks | CLLMSP Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 50%, #6c3483 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .module-number {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 4px solid #9b59b6;
+        }
+
+        .toc h2 {
+            color: #9b59b6;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: #9b59b6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .toc a:hover {
+            margin-left: 10px;
+            color: #6c3483;
+        }
+
+        .section {
+            margin: 40px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section h2 {
+            color: #9b59b6;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f3e6ff;
+        }
+
+        .section h3 {
+            color: #8e44ad;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            margin-top: 30px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-box, .danger-box, .success-box, .example-box {
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .info-box {
+            border-left-color: #3498db;
+            background-color: #ecf0f1;
+        }
+
+        .danger-box {
+            border-left-color: #e74c3c;
+            background-color: #fadbd8;
+        }
+
+        .success-box {
+            border-left-color: #27ae60;
+            background-color: #d5f4e6;
+        }
+
+        .example-box {
+            border-left-color: #f39c12;
+            background-color: #fef5e7;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: #9b59b6;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background: #f0f0f0;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .framework-card {
+            background: white;
+            border: 2px solid #9b59b6;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .framework-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(155, 89, 182, 0.2);
+        }
+
+        .framework-card h4 {
+            color: #9b59b6;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .framework-card p {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .exercise-section {
+            background: linear-gradient(135deg, #f3e6ff 0%, #ede1ff 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border-left: 4px solid #9b59b6;
+        }
+
+        .exercise {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #9b59b6;
+        }
+
+        .exercise-number {
+            color: #9b59b6;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .exercise-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .exercise-difficulty {
+            display: inline-block;
+            background: #9b59b6;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .toggle-answer {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-answer:hover {
+            background: #8e44ad;
+            transform: translateY(-2px);
+        }
+
+        .answer {
+            display: none;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .footer-nav {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .nav-button {
+            background: #9b59b6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .nav-button:hover {
+            background: #8e44ad;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        .nav-button.secondary {
+            background: #95a5a6;
+        }
+
+        .nav-button.secondary:hover {
+            background: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.4em;
+            }
+
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Module 04
+            </div>
+            <div class="module-number">Module 04</div>
+            <h1>Governance & Compliance Frameworks</h1>
+            <p class="subtitle">Building Responsible AI Systems with Industry Standards and Regulatory Requirements</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#overview">4.1 Why Governance Matters for AI</a></li>
+                    <li><a href="#nist">4.2 NIST AI Risk Management Framework</a></li>
+                    <li><a href="#iso">4.3 ISO/IEC 42001 - AI Management Systems</a></li>
+                    <li><a href="#euai">4.4 EU AI Act</a></li>
+                    <li><a href="#responsible">4.5 Responsible AI Principles</a></li>
+                    <li><a href="#implementation">4.6 Implementing Governance Frameworks</a></li>
+                    <li><a href="#documentation">4.7 Documentation and Audit Trails</a></li>
+                    <li><a href="#exercises">Practice Exercises</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 4.1: Overview -->
+            <div class="section" id="overview">
+                <h2>4.1 Why Governance Matters for AI</h2>
+
+                <p>AI governance is the set of rules, processes, and policies that guide how an organization develops, deploys, and manages AI systems. It's about ensuring AI systems are trustworthy, safe, and aligned with organizational values.</p>
+
+                <div class="info-box">
+                    <strong>🎯 Three Goals of AI Governance</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Trust:</strong> Stakeholders (users, regulators, partners) can trust the AI system</li>
+                        <li><strong>Safety:</strong> The system doesn't cause harm and handles failures gracefully</li>
+                        <li><strong>Accountability:</strong> Someone is responsible for the system's behavior and outcomes</li>
+                    </ul>
+                </div>
+
+                <h3>Why Organizations Need Governance</h3>
+
+                <div class="example-box">
+                    <strong>Scenario: The Cost of No Governance</strong>
+                    <p><strong>Company:</strong> A fintech startup deploys an LLM-based credit decisioning system.</p>
+                    <p><strong>No Governance:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Model training includes biased data with no audit trail</li>
+                        <li>Decisions can't be explained to customers (black box)</li>
+                        <li>Bug in production isn't caught before impacting thousands</li>
+                    </ul>
+                    <p><strong>Result:</strong> Customers sue. Regulators fine the company. Trust eroded.</p>
+                    <p><strong>With Governance:</strong> Bias detected in testing. Decisions are explainable. Changes are tracked. Customer trust maintained.</p>
+                </div>
+
+                <h3>The Three Pillars of AI Governance</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Pillar</th>
+                        <th>What It Covers</th>
+                        <th>Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Technical Governance</strong></td>
+                        <td>How systems are built, tested, and validated</td>
+                        <td>Model validation standards, testing procedures</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Organizational Governance</strong></td>
+                        <td>Roles, responsibilities, decision-making processes</td>
+                        <td>AI Ethics board, review committees</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risk Governance</strong></td>
+                        <td>Identifying, assessing, and managing AI risks</td>
+                        <td>Risk assessment frameworks, incident response</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section 4.2: NIST -->
+            <div class="section" id="nist">
+                <h2>4.2 NIST AI Risk Management Framework</h2>
+
+                <p>The NIST AI RMF is a framework developed by the National Institute of Standards and Technology (U.S. Department of Commerce). It provides guidance on managing risks associated with AI systems.</p>
+
+                <h3>The Four Functions of NIST AI RMF</h3>
+
+                <div class="framework-grid">
+                    <div class="framework-card">
+                        <h4>1. Govern</h4>
+                        <p>Establish policies, processes, and roles for AI risk management. Define who makes decisions about AI systems.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>2. Map</h4>
+                        <p>Understand the AI system's lifecycle from conception to retirement. Map potential risks at each stage.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>3. Measure</h4>
+                        <p>Quantify and monitor AI risks using metrics and monitoring systems. Establish what success looks like.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>4. Manage</h4>
+                        <p>Take action to mitigate identified risks. Implement controls and respond to incidents.</p>
+                    </div>
+                </div>
+
+                <h3>NIST AI RMF in Practice</h3>
+
+                <div class="example-box">
+                    <strong>Example: Healthcare LLM for Diagnosis Assistance</strong>
+                    <p><strong>1. Govern:</strong> Hospital establishes an AI Governance Board with physicians, engineers, lawyers</p>
+                    <p><strong>2. Map:</strong> Identify risks—hallucinations leading to wrong diagnoses, privacy breaches exposing patient data</p>
+                    <p><strong>3. Measure:</strong> Track diagnostic accuracy against ground truth, monitor data access logs</p>
+                    <p><strong>4. Manage:</strong> Implement physician review before recommendations reach patients, encryption for patient data</p>
+                </div>
+
+                <h3>Key NIST Concepts</h3>
+
+                <div class="info-box">
+                    <strong>📌 Important NIST Terms</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>AI Impact:</strong> The potential positive or negative effect of an AI system</li>
+                        <li><strong>AI Risks:</strong> Specific threats to the system (e.g., hallucination, bias)</li>
+                        <li><strong>Risk Tolerance:</strong> How much risk an organization is willing to accept</li>
+                        <li><strong>Risk Controls:</strong> Measures taken to reduce risk</li>
+                        <li><strong>Risk Monitoring:</strong> Ongoing observation of risk levels</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.3: ISO/IEC 42001 -->
+            <div class="section" id="iso">
+                <h2>4.3 ISO/IEC 42001 - AI Management Systems</h2>
+
+                <p>ISO/IEC 42001 is an international standard for AI management systems. It specifies requirements for planning, implementing, assessing, and improving AI systems in organizations.</p>
+
+                <h3>ISO/IEC 42001 Core Requirements</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Requirement</th>
+                        <th>What It Means</th>
+                        <th>Implementation Example</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Planning</strong></td>
+                        <td>Define AI strategy and objectives</td>
+                        <td>Document which systems will use AI, goals for each</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Support</strong></td>
+                        <td>Provide resources (people, tools, training)</td>
+                        <td>Hire AI specialists, provide AI courses to staff</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operation</strong></td>
+                        <td>Execute AI system development and deployment</td>
+                        <td>Follow development process, conduct testing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Performance Evaluation</strong></td>
+                        <td>Measure if AI systems meet objectives</td>
+                        <td>Track KPIs, conduct audits</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Improvement</strong></td>
+                        <td>Continuously improve based on feedback</td>
+                        <td>Use audit findings to improve processes</td>
+                    </tr>
+                </table>
+
+                <h3>ISO/IEC 42001 vs NIST: Key Differences</h3>
+
+                <div class="info-box">
+                    <strong>🔄 How They Complement Each Other</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>NIST:</strong> Focuses on risk management specific to AI</li>
+                        <li><strong>ISO/IEC 42001:</strong> Focuses on overall management system for AI</li>
+                        <li><strong>Together:</strong> NIST handles "what could go wrong" (risks), ISO/IEC 42001 handles "how do we run AI operations" (systems)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.4: EU AI Act -->
+            <div class="section" id="euai">
+                <h2>4.4 EU AI Act</h2>
+
+                <p>The EU AI Act is the first comprehensive legal framework for regulating AI in the world. It was adopted by the European Parliament in 2024 and applies to all AI systems used within the EU.</p>
+
+                <h3>EU AI Act Risk-Based Approach</h3>
+
+                <p>The Act classifies AI systems by risk level:</p>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Risk Level</th>
+                        <th>Definition</th>
+                        <th>Examples</th>
+                        <th>Requirements</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Prohibited</strong></td>
+                        <td>Unacceptable risk to safety/rights</td>
+                        <td>Emotion recognition in classrooms, social scoring</td>
+                        <td>Cannot be used in EU</td>
+                    </tr>
+                    <tr>
+                        <td><strong>High Risk</strong></td>
+                        <td>Significant risk to fundamental rights</td>
+                        <td>Hiring AI, criminal risk assessment</td>
+                        <td>Strict compliance (documentation, testing, monitoring)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Limited Risk</strong></td>
+                        <td>Transparency concerns</td>
+                        <td>Chatbots, deepfakes</td>
+                        <td>Disclose AI use, transparency</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Minimal Risk</strong></td>
+                        <td>Little or no risk</td>
+                        <td>Spam filters, recommendation algorithms</td>
+                        <td>Minimal requirements</td>
+                    </tr>
+                </table>
+
+                <h3>Key EU AI Act Obligations</h3>
+
+                <div class="success-box">
+                    <strong>✅ For High-Risk AI Systems, You Must:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Documentation:</strong> Maintain detailed records of system development and testing</li>
+                        <li><strong>Data Quality:</strong> Ensure training data is representative and free from bias</li>
+                        <li><strong>Testing:</strong> Conduct rigorous testing for accuracy, robustness, and fairness</li>
+                        <li><strong>Transparency:</strong> Inform users that they're interacting with AI</li>
+                        <li><strong>Explainability:</strong> Provide explanations for significant decisions</li>
+                        <li><strong>Monitoring:</strong> Continuously monitor system performance in production</li>
+                        <li><strong>Human Oversight:</strong> Ensure humans can override AI decisions</li>
+                    </ul>
+                </div>
+
+                <div class="danger-box">
+                    <strong>⚠️ Penalties for Non-Compliance</strong>
+                    <p>The EU AI Act carries significant penalties:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Fines up to €30 million or 6% of global revenue (whichever is higher) for using prohibited AI</li>
+                        <li>Fines up to €20 million or 4% of global revenue for high-risk violations</li>
+                        <li>These are in addition to any other penalties (lawsuits, reputational damage)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.5: Responsible AI Principles -->
+            <div class="section" id="responsible">
+                <h2>4.5 Responsible AI Principles</h2>
+
+                <p>Beyond regulatory frameworks, many organizations adopt "Responsible AI" principles—values that guide ethical AI development.</p>
+
+                <h3>Common Responsible AI Principles</h3>
+
+                <div class="framework-grid">
+                    <div class="framework-card">
+                        <h4>Fairness</h4>
+                        <p>AI systems treat all groups equitably and don't discriminate based on protected attributes.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>Transparency</h4>
+                        <p>Users understand when they're interacting with AI and how the system works.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>Accountability</h4>
+                        <p>Clear responsibility for the system's behavior and a path to redress if harms occur.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>Privacy</h4>
+                        <p>Personal data is protected and used only for intended purposes.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>Security</h4>
+                        <p>Systems are protected against adversarial attacks and data breaches.</p>
+                    </div>
+                    <div class="framework-card">
+                        <h4>Human Autonomy</h4>
+                        <p>Humans remain in control and can override AI recommendations.</p>
+                    </div>
+                </div>
+
+                <h3>From Principles to Practice</h3>
+
+                <div class="example-box">
+                    <strong>Example: Implementing Responsible AI Principles</strong>
+                    <p><strong>Principle: Fairness</strong></p>
+                    <p><strong>Implementation:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Audit training data for bias by protected attributes (race, gender, age)</li>
+                        <li>Test model outputs across demographic groups</li>
+                        <li>If disparities found, retrain with balanced data or adjust decision thresholds</li>
+                        <li>Document fairness testing results</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.6: Implementation -->
+            <div class="section" id="implementation">
+                <h2>4.6 Implementing Governance Frameworks</h2>
+
+                <h3>Step 1: Assess Your Current State</h3>
+
+                <p>Before implementing frameworks, understand where you are:</p>
+
+                <div class="success-box">
+                    <strong>✅ Assessment Questions:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>What AI systems do we currently have?</li>
+                        <li>Are they regulated (healthcare, finance, HR)?</li>
+                        <li>Do we have documented processes for AI development?</li>
+                        <li>Who is responsible for AI risk management?</li>
+                        <li>What documented testing do we have?</li>
+                    </ul>
+                </div>
+
+                <h3>Step 2: Choose Frameworks</h3>
+
+                <p>Select frameworks based on your industry and geography:</p>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>If You're In...</th>
+                        <th>Use This Framework</th>
+                        <th>Why</th>
+                    </tr>
+                    <tr>
+                        <td>United States</td>
+                        <td>NIST AI RMF</td>
+                        <td>Widely adopted, aligns with federal requirements</td>
+                    </tr>
+                    <tr>
+                        <td>European Union</td>
+                        <td>EU AI Act + ISO/IEC 42001</td>
+                        <td>Legal requirement for high-risk systems</td>
+                    </tr>
+                    <tr>
+                        <td>Healthcare (any location)</td>
+                        <td>NIST + ISO/IEC 42001</td>
+                        <td>Patient safety is critical</td>
+                    </tr>
+                    <tr>
+                        <td>Financial Services (any location)</td>
+                        <td>NIST + regulatory frameworks</td>
+                        <td>Financial stability and fraud prevention</td>
+                    </tr>
+                    <tr>
+                        <td>Any industry wanting best practices</td>
+                        <td>All frameworks (layered approach)</td>
+                        <td>Defense-in-depth approach to governance</td>
+                    </tr>
+                </table>
+
+                <h3>Step 3: Build Organizational Structure</h3>
+
+                <div class="success-box">
+                    <strong>✅ Typical Governance Structure:</strong>
+                    <div class="code-block">AI Governance Board (Executive Level)
+├── AI Ethics Committee
+├── Risk Management Team
+├── Technical Review Board
+├── Compliance Officer
+└── Data Protection Officer</div>
+
+                    <p><strong>Key Responsibilities:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Board:</strong> Approves AI strategy and risk appetite</li>
+                        <li><strong>Ethics:</strong> Reviews AI systems for ethical implications</li>
+                        <li><strong>Risk:</strong> Identifies and monitors risks</li>
+                        <li><strong>Technical:</strong> Reviews system architecture and testing</li>
+                        <li><strong>Compliance:</strong> Ensures regulatory requirements met</li>
+                    </ul>
+                </div>
+
+                <h3>Step 4: Document Everything</h3>
+
+                <p>Governance requires documentation. Create and maintain:</p>
+
+                <div class="info-box">
+                    <strong>📋 Essential Documentation:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>AI System Registry - catalog of all AI systems</li>
+                        <li>Risk Assessments - documented risks for each system</li>
+                        <li>Testing Reports - validation and verification results</li>
+                        <li>Training Records - who was trained on AI governance</li>
+                        <li>Change Logs - what changed and why</li>
+                        <li>Incident Reports - what went wrong and how we fixed it</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.7: Documentation and Audit Trails -->
+            <div class="section" id="documentation">
+                <h2>4.7 Documentation and Audit Trails</h2>
+
+                <h3>Why Documentation Matters</h3>
+
+                <p>Documentation serves multiple purposes:</p>
+
+                <ul style="margin-left: 20px;">
+                    <li><strong>Compliance:</strong> Proves you met regulatory requirements</li>
+                    <li><strong>Learning:</strong> Helps your team understand what was done and why</li>
+                    <li><strong>Accountability:</strong> Shows who made decisions and when</li>
+                    <li><strong>Litigation:</strong> If something goes wrong, documentation shows you acted responsibly</li>
+                </ul>
+
+                <h3>Creating Audit Trails for AI Systems</h3>
+
+                <div class="example-box">
+                    <strong>Example: Audit Trail for Model Update</strong>
+                    <div class="code-block">2024-06-02 10:00 - Model v2.1 training initiated
+  - Initiated by: Jane Smith (Data Scientist)
+  - Training data: 100,000 samples from 2023-2024
+  - Data validation: Passed bias audit
+  - Training parameters: documented in system
+
+2024-06-03 14:30 - Model v2.1 testing completed
+  - Accuracy: 94.2% (vs 93.8% for v2.0)
+  - Fairness check: No disparities > 2%
+  - Security test: Passed adversarial tests
+  - Approved by: Bob Johnson (Technical Lead)
+
+2024-06-03 16:00 - Model v2.1 deployed to production
+  - Deployment window: 16:00-16:15 UTC
+  - Rollback plan: Automatic if error rate > 2%
+  - Monitoring enabled: Real-time accuracy tracking
+  - Deployed by: DevOps Team</div>
+                </div>
+
+                <h3>Best Practices for AI Documentation</h3>
+
+                <div class="success-box">
+                    <strong>✅ Documentation Best Practices:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Be Specific:</strong> Include dates, names, versions, and metrics</li>
+                        <li><strong>Be Honest:</strong> Document limitations and risks, not just strengths</li>
+                        <li><strong>Be Accessible:</strong> Use clear language that non-technical people can understand</li>
+                        <li><strong>Be Timely:</strong> Document decisions when made, not months later</li>
+                        <li><strong>Be Immutable:</strong> Once documented, don't alter records (append instead)</li>
+                        <li><strong>Be Complete:</strong> Document failures and how they were addressed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Practice Exercises -->
+            <div class="exercise-section" id="exercises">
+                <h2>📝 Practice Exercises</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 4.1</div>
+                    <div class="exercise-title">Mapping Risks with NIST Framework</div>
+                    <div class="exercise-difficulty">Beginner</div>
+
+                    <p><strong>Task:</strong> For an HR recruiting chatbot that screens job applicants, map potential risks using the NIST framework (Govern, Map, Measure, Manage).</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex4-1')">Show Answer</button>
+                    <div class="answer" id="ex4-1">
+                        <strong>✓ Correct Answer:</strong>
+                        <p><strong>Govern:</strong> Establish an HR AI Review Board with HR leaders, lawyers, and engineers to oversee the chatbot.</p>
+                        <p><strong>Map:</strong> Identify risks:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Bias in screening (age, gender, race discrimination)</li>
+                            <li>Hallucinations leading to wrong candidate evaluations</li>
+                            <li>Privacy breach if personal data mishandled</li>
+                            <li>Lack of explainability—candidates don't understand why rejected</li>
+                        </ul>
+                        <p><strong>Measure:</strong> Track metrics:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Screening accuracy against human review</li>
+                            <li>Disparity ratio across demographics</li>
+                            <li>False rejection rate</li>
+                        </ul>
+                        <p><strong>Manage:</strong> Implement controls:</p>
+                        <ul style="margin-left: 20px;">
+                            <li>Require human review of all rejections</li>
+                            <li>Monthly fairness audits</li>
+                            <li>Ability for candidates to appeal chatbot decisions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 4.2</div>
+                    <div class="exercise-title">Classifying AI Systems Under EU AI Act</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Classify the following AI systems according to EU AI Act risk levels (Prohibited, High Risk, Limited Risk, Minimal Risk):</p>
+
+                    <ol style="margin-left: 20px;">
+                        <li>A chatbot that summarizes emails</li>
+                        <li>A facial recognition system for border control</li>
+                        <li>A deepfake video generator</li>
+                        <li>A spam filter for email</li>
+                        <li>A hiring tool that predicts candidate success</li>
+                    </ol>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex4-2')">Show Answer</button>
+                    <div class="answer" id="ex4-2">
+                        <strong>✓ Correct Classifications:</strong>
+                        <p><strong>1. Email summarization chatbot → Limited Risk</strong></p>
+                        <p>Reason: Transparency concerns (disclose AI use) but not high risk</p>
+
+                        <p><strong>2. Facial recognition for border control → High Risk</strong></p>
+                        <p>Reason: Affects fundamental rights (freedom of movement), potential for bias</p>
+
+                        <p><strong>3. Deepfake video generator → Limited/Prohibited (context-dependent)</strong></p>
+                        <p>Reason: Transparency required; prohibited if used for fraud/election interference</p>
+
+                        <p><strong>4. Spam filter → Minimal Risk</strong></p>
+                        <p>Reason: Little impact on fundamental rights</p>
+
+                        <p><strong>5. Hiring tool → High Risk</strong></p>
+                        <p>Reason: Directly affects people's employment rights; high risk of discrimination</p>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 4.3</div>
+                    <div class="exercise-title">Building Governance Documentation</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Create a simple governance document outline for a medical diagnosis AI system that needs to meet NIST and EU AI Act requirements.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex4-3')">Show Answer</button>
+                    <div class="answer" id="ex4-3">
+                        <strong>✓ Governance Documentation Outline:</strong>
+                        <div class="code-block">MEDICAL DIAGNOSIS AI SYSTEM - GOVERNANCE DOCUMENT
+
+1. EXECUTIVE SUMMARY
+   - Purpose: Assist physicians in diagnosis, not replace them
+   - Risk Level (EU AI Act): High Risk
+   - Compliance Framework: NIST AI RMF + ISO/IEC 42001 + EU AI Act
+
+2. RISK ASSESSMENT (NIST Govern)
+   - Identified Risks:
+     * Model hallucination leading to incorrect diagnosis
+     * Privacy breach exposing patient medical records
+     * Bias in medical knowledge leading to missed diagnoses
+   - Risk Tolerance: Very low (affects patient health)
+
+3. SYSTEM ARCHITECTURE (NIST Map)
+   - Data Sources: Medical textbooks, peer-reviewed literature
+   - Model Type: Fine-tuned LLM
+   - Decision Process: AI recommendation → Physician review → Patient communication
+
+4. TESTING AND VALIDATION (NIST Measure)
+   - Accuracy: Tested against 10,000 real cases
+   - Fairness: No disparity > 3% across demographics
+   - Robustness: Tested against adversarial inputs
+   - Test Report: [Attached document]
+
+5. CONTROL IMPLEMENTATION (NIST Manage)
+   - Human Oversight: Physician must review all AI recommendations
+   - Transparency: Patients informed AI was used in their care
+   - Explainability: System shows reasoning for recommendations
+   - Monitoring: Monthly accuracy tracking
+
+6. EU AI ACT COMPLIANCE (High Risk)
+   - Documentation: [All system development documented]
+   - Data Quality: [Data audit report attached]
+   - Testing: [Validation report attached]
+   - Monitoring: [Automated monitoring in place]
+   - Human Oversight: [Physician review requirement]
+
+7. RESPONSIBLE AI PRINCIPLES
+   - Fairness: Regular bias audits (monthly)
+   - Transparency: Disclosure to all patients
+   - Accountability: Chief Medical Officer responsible
+   - Privacy: HIPAA-compliant data handling
+   - Security: Encrypted data storage and transmission</div>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 4.4</div>
+                    <div class="exercise-title">Creating an Audit Trail</div>
+                    <div class="exercise-difficulty">Advanced</div>
+
+                    <p><strong>Task:</strong> Create a detailed audit trail for a model update that failed testing and had to be rolled back. Include decision points, approvals, and timeline.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex4-4')">Show Answer</button>
+                    <div class="answer" id="ex4-4">
+                        <strong>✓ Example Audit Trail for Failed Model Update:</strong>
+                        <div class="code-block">AUDIT TRAIL: Model v3.0 Deployment and Rollback
+
+2024-06-10 09:00 - Development Phase Initiated
+  - Model: v3.0 (new features for sentiment analysis)
+  - Initiated by: Alice Chen (Lead ML Engineer)
+  - Training data: 500,000 new examples from social media
+  - Rationale: Improve accuracy for informal language
+
+2024-06-14 16:30 - Testing Completed
+  - Accuracy: 96.2% (improved from 95.1% in v2.5)
+  - Fairness Test: FAILED - 4.2% disparity for minority languages
+  - Security Test: Passed all adversarial tests
+  - Decision: Do not deploy due to fairness failure
+
+2024-06-15 10:00 - Governance Review Requested
+  - Escalated to: AI Ethics Committee
+  - Issue: Trade-off between accuracy and fairness
+  - Committee Vote: 3-2 in favor of deployment with mitigation
+
+2024-06-16 14:00 - Risk Mitigation Approved
+  - Mitigation: Monitor fairness metrics in production
+  - Fallback: Automatic rollback if disparity exceeds 3.5%
+  - Approval: Chief AI Officer (Sarah Johnson)
+
+2024-06-17 22:00 - Deployment to Production
+  - Deployment window: 22:00-22:15 UTC (low traffic)
+  - Deployed by: DevOps Team (Mike Roberts)
+  - Monitoring: Real-time dashboard activated
+  - Initial metrics: Nominal, no issues detected
+
+2024-06-18 11:30 - Issue Detected
+  - Automated system detected disparity at 3.6%
+  - Alert: Triggered automatic rollback to v2.5
+  - Rollback completed: 11:35 UTC
+  - Impact: 3,000 requests served by v3.0 before rollback
+
+2024-06-18 12:00 - Incident Investigation Initiated
+  - Root cause: Training data wasn't balanced by language
+  - Finding: New social media data under-represented minority languages
+  - Lesson learned: Add language diversity audit to QA process
+
+2024-06-18 14:00 - Post-Mortem Meeting
+  - Attendees: ML team, Ethics committee, Operations
+  - Action items:
+    * Retrain with balanced data
+    * Add language diversity check to testing checklist
+    * Increase fairness testing rigor
+  - Owner: Alice Chen
+  - Deadline: 2024-06-25
+
+2024-06-18 15:30 - Incident Report Filed
+  - Report: [See attached incident_report_v30.pdf]
+  - Impact: Low (only 3,000 requests affected)
+  - Severity: Medium (fairness failure is critical)
+  - Status: Closed pending action items</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <a href="module-03.html" class="nav-button secondary">← Previous Module</a>
+            <a href="index.html" class="nav-button secondary">Back to Index</a>
+            <a href="module-05.html" class="nav-button">Next Module →</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerElement = document.getElementById(id);
+            answerElement.classList.toggle('show');
+
+            const button = event.target;
+            if (answerElement.classList.contains('show')) {
+                button.textContent = 'Hide Answer';
+            } else {
+                button.textContent = 'Show Answer';
+            }
+        }
+    </script>
+</body>
+</html>

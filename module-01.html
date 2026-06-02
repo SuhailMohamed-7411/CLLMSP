@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 01: LLM Fundamentals & Architecture | CLLMSP Training</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --gray-light: #f1f5f9;
+            --gray: #64748b;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffffff;
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .breadcrumb a:hover { opacity: 0.8; }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .module-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* NAVIGATION */
+        .module-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* CONTENT */
+        .module-content {
+            background: white;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-light);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* CODE BLOCKS */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .code-block code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* EXAMPLE BOXES */
+        .example-box {
+            background: var(--gray-light);
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .example-box strong {
+            color: var(--warning);
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .danger-box {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+        }
+
+        /* LISTS */
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+            color: var(--gray);
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--gray-light);
+        }
+
+        /* KEY CONCEPT CARDS */
+        .concept-card {
+            background: white;
+            border: 2px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .concept-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* EXERCISE SECTION */
+        .exercise-box {
+            background: #fef3c7;
+            border: 2px solid var(--warning);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .exercise-box h4 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .answer {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+            border-left: 4px solid var(--success);
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .toggle-btn {
+            background: var(--warning);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #d97706;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--gray-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--border);
+        }
+
+        .footer-nav {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .footer-nav a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* TABLE OF CONTENTS */
+        .toc {
+            background: var(--gray-light);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .toc h3 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.8rem;
+        }
+
+        .toc a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            .container { padding: 2rem 1rem; }
+            .footer-nav { flex-direction: column; }
+            .footer-nav a { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="breadcrumb">
+                <a href="index.html">← Back to Home</a>
+            </div>
+            <h1>🧠 Module 01: LLM Fundamentals & Architecture</h1>
+            <div class="module-subtitle">Master the Foundation - Understanding How LLMs Work</div>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <!-- NAVIGATION -->
+        <div class="module-nav">
+            <a href="index.html" class="nav-btn">← All Modules</a>
+            <a href="module-02.html" class="nav-btn">Next Module →</a>
+        </div>
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h3>📋 In This Module:</h3>
+            <ul>
+                <li><a href="#transformers">1.1 Transformer Architecture & Attention</a></li>
+                <li><a href="#training">1.2 Training Paradigms: Pre-training, SFT, RLHF</a></li>
+                <li><a href="#inference">1.3 Inference Parameters & Tokenization</a></li>
+                <li><a href="#models">1.4 Model Landscape: GPT, Claude, Gemini, etc.</a></li>
+                <li><a href="#rag">1.5 RAG, Fine-Tuning & Quantization</a></li>
+            </ul>
+        </div>
+
+        <!-- SECTION 1.1 -->
+        <div class="section" id="transformers">
+            <h2>1.1 Transformer Architecture & Attention Mechanism</h2>
+
+            <div class="info-box">
+                <strong>📌 Why This Matters for Security:</strong> Before you can secure an LLM, you must understand how it works. Knowing the architecture helps you identify where attacks can happen and what defenses are needed.
+            </div>
+
+            <h3>The Big Picture: What is a Transformer?</h3>
+            <p>Think of a <strong>Transformer</strong> as a very smart pattern-matching machine that reads and understands text by looking at relationships between words.</p>
+
+            <p><strong>Historical Context:</strong></p>
+            <ul>
+                <li>Before 2017, AI systems used "RNNs" (Recurrent Neural Networks) that processed text one word at a time, sequentially</li>
+                <li>They were slow and had poor memory of distant context</li>
+                <li>In 2017, researchers invented the <strong>Transformer</strong> architecture that changed everything</li>
+                <li>Modern LLMs (ChatGPT, Claude, Gemini) all use Transformers</li>
+            </ul>
+
+            <h3>Core Concept: Attention Mechanism</h3>
+            <p><strong>Attention</strong> is the heart of transformers. Here's an analogy:</p>
+
+            <div class="example-box">
+                <strong>🎯 Example:</strong> When you read this sentence: <em>"The bank executive walked down the street and then crossed the bank."</em><br><br>
+                Your brain figures out that "bank" means different things in each case (financial institution vs. river bank). It does this by paying "attention" to the surrounding context words.
+            </div>
+
+            <p><strong>The Transformer does exactly this:</strong></p>
+            <ol>
+                <li>It looks at each word</li>
+                <li>It asks: "Which other words are most important to understanding this word?"</li>
+                <li>It gives higher importance (weight) to relevant words</li>
+            </ol>
+
+            <h3>The Attention Process (Simplified)</h3>
+
+            <p><strong>Step 1: Turn Words into Numbers</strong></p>
+            <ul>
+                <li>Each word is converted to a number representation (called an "embedding")</li>
+                <li>Example: The word "bank" becomes something like <code>[0.2, -0.5, 0.8, ...]</code></li>
+                <li>This numeric representation captures the meaning of the word</li>
+            </ul>
+
+            <p><strong>Step 2: Create Three Versions of Each Word</strong></p>
+            <p>Transformers create three "views" of each word:</p>
+            <ul>
+                <li><strong>Query (Q):</strong> "What am I looking for?"</li>
+                <li><strong>Key (K):</strong> "What do I represent?"</li>
+                <li><strong>Value (V):</strong> "What information do I contain?"</li>
+            </ul>
+
+            <div class="example-box">
+                <strong>📚 Library Analogy:</strong><br>
+                • You (Query): walk into a library asking "Where are books about security?"<br>
+                • Books have labels (Key) that say "Security," "History," "Fiction"<br>
+                • Books contain information (Value) about their topics
+            </div>
+
+            <p><strong>Step 3: Calculate Relevance Scores</strong></p>
+            <ul>
+                <li>For each word, the system asks: "How similar is my Query to each word's Key?"</li>
+                <li>This creates an "attention score" between 0 and 1</li>
+                <li>Higher score = more relevant, gets more attention</li>
+            </ul>
+
+            <p><strong>Step 4: Extract Relevant Information</strong></p>
+            <ul>
+                <li>The attention scores are used to blend together the Values</li>
+                <li>This creates a new, context-aware representation of the word</li>
+            </ul>
+
+            <h3>Visual Example</h3>
+            <div class="code-block">
+Sentence: "The cat sat on the mat and drank milk"
+
+When processing "cat":
+- The word "cat" asks: "What else is important here?"
+- Attention weights might be:
+  * "The" → 0.1 (slightly relevant - it's an article)
+  * "sat" → 0.25 (relevant - cats do this action)
+  * "on" → 0.15 (relevant - spatial relationship)
+  * "mat" → 0.35 (highly relevant - cats sit on things)
+  * "milk" → 0.15 (relevant - cats drink milk)
+            </div>
+
+            <h3>Multi-Head Attention</h3>
+            <p>Real transformers don't just do this once. They do it <strong>multiple times in parallel</strong> (this is called "multi-head attention").</p>
+
+            <div class="success-box">
+                <strong>✓ Why?</strong><br>
+                • Head 1 might learn "Which words are grammatically related?"<br>
+                • Head 2 might learn "Which words are about the same topic?"<br>
+                • Head 3 might learn "Which words are about locations?"<br>
+                • Head 4 might learn "Which words are about actions?"<br>
+                <br>By combining these different perspectives, the model gets a richer understanding.
+            </div>
+
+            <h3>🔒 Security Implication - VERY IMPORTANT</h3>
+            <div class="danger-box">
+                <strong>Understanding attention helps us understand:</strong><br>
+                • <strong>How models can be confused</strong> (adversarial examples target attention)<br>
+                • <strong>What information influences decisions</strong> (important for bias detection)<br>
+                • <strong>Where information gets processed</strong> (important for data privacy)
+            </div>
+
+            <p><strong>Summary Table:</strong></p>
+            <table>
+                <tr>
+                    <th>Concept</th>
+                    <th>Simple Meaning</th>
+                </tr>
+                <tr>
+                    <td><strong>Transformer</strong></td>
+                    <td>Neural network architecture that processes all words simultaneously using attention</td>
+                </tr>
+                <tr>
+                    <td><strong>Attention</strong></td>
+                    <td>Mechanism that determines which parts of input are important</td>
+                </tr>
+                <tr>
+                    <td><strong>Query/Key/Value</strong></td>
+                    <td>Three representations used to calculate relevance</td>
+                </tr>
+                <tr>
+                    <td><strong>Attention Score</strong></td>
+                    <td>Number from 0-1 showing how relevant a word pair is</td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-Head</strong></td>
+                    <td>Multiple attention mechanisms working in parallel</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SECTION 1.2 -->
+        <div class="section" id="training">
+            <h2>1.2 Training Paradigms: Pre-training, SFT, and RLHF</h2>
+
+            <p><strong>Modern LLMs don't become intelligent overnight. They go through three distinct training phases.</strong> Understanding this is crucial for security because different phases have different vulnerabilities.</p>
+
+            <h3>The Three Stages of LLM Development</h3>
+
+            <h3>Stage 1: Pre-training (The Foundation)</h3>
+
+            <p><strong>What is it?</strong> Pre-training is where the model learns basic language understanding from massive amounts of internet text.</p>
+
+            <p><strong>The Process:</strong></p>
+            <ul>
+                <li>The model is given billions of documents</li>
+                <li>It's taught to predict the next word based on previous words</li>
+                <li>Example: "The cat sat on the _____" → Predict "mat" or "floor"</li>
+                <li>This happens over weeks/months on massive computing clusters</li>
+            </ul>
+
+            <p><strong>Why It Matters:</strong></p>
+            <ul>
+                <li>The model learns grammar, facts, reasoning patterns, and even biases from training data</li>
+                <li>Pre-trained models already "know" a lot about the world</li>
+                <li>They can be adapted to many different tasks</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>🔢 Training Data Size:</strong><br>
+                • GPT-4: Trained on roughly 13 trillion tokens<br>
+                • Claude 3: Trained on similar scale<br>
+                • "Token" = roughly a word or part of a word
+            </div>
+
+            <div class="danger-box">
+                <strong>🔒 Security Risk:</strong> Whatever biases, misinformation, or patterns existed in the training data become embedded in the model. This is why models can perpetuate stereotypes or hallucinate false information.
+            </div>
+
+            <p><strong>Real Example of Bias Learned:</strong></p>
+            <div class="code-block">
+Pre-trained Model:
+Input: "The CEO of the company is..."
+Likely completion: "...a man named [male name]"
+(Internet had more male CEOs in training data)
+
+Input: "The nurse is..."
+Likely completion: "...a woman named [female name]"
+(Internet had female-heavy nursing references)
+
+Input: "The programmer is..."
+Likely completion: "...a guy who..."
+(Tech industry gender gap reflected in data)
+
+This isn't the model being "sexist"—it's learned patterns from biased training data!
+            </div>
+
+            <h3>Stage 2: Supervised Fine-Tuning (SFT)</h3>
+
+            <p><strong>What is it?</strong> After pre-training, the model knows a lot but doesn't necessarily follow instructions well. SFT teaches it to be helpful and harmless.</p>
+
+            <p><strong>The Process:</strong></p>
+            <div class="code-block">
+Raw pre-trained model:
+Input: "Write a story about a pirate"
+Output: [Continues with whatever pattern it found in training data]
+
+After SFT:
+Input: "Write a story about a pirate"
+Output: [Well-structured, engaging pirate story that follows instructions]
+            </div>
+
+            <p><strong>How It Works:</strong></p>
+            <ol>
+                <li><strong>Human Labelers</strong> create thousands of examples showing how the model SHOULD respond
+                    <ul>
+                        <li>Question: "How do I bake a cake?"</li>
+                        <li>Good Response: [Detailed cake recipe]</li>
+                    </ul>
+                </li>
+                <li><strong>The Model is Fine-tuned</strong> on these examples
+                    <ul>
+                        <li>The model learns: "When people ask 'how,' they want instructions"</li>
+                        <li>The model learns: "Be helpful, clear, and organized"</li>
+                    </ul>
+                </li>
+                <li><strong>The Model is Tested</strong> to ensure it follows instructions</li>
+            </ol>
+
+            <div class="success-box">
+                <strong>✓ Why It Matters:</strong><br>
+                • Without SFT, models often produce rambling, incoherent, or offensive outputs<br>
+                • With SFT, models become more usable and predictable<br>
+                • This is where initial safety guardrails are introduced
+            </div>
+
+            <div class="danger-box">
+                <strong>🔒 Security Risk:</strong><br>
+                • SFT data can contain biases (if human labelers have biases, the model learns them)<br>
+                • Models can be manipulated if attackers understand what patterns SFT taught<br>
+                • This is a vulnerability point for prompt injection attacks
+            </div>
+
+            <h3>Stage 3: RLHF (Reinforcement Learning from Human Feedback)</h3>
+
+            <p><strong>What is it?</strong> RLHF makes models even better at following human values and preferences. Instead of just mimicking examples, the model learns to optimize for what humans prefer.</p>
+
+            <p><strong>The Process - Simplified:</strong></p>
+
+            <p><strong>Step 1: Create Preference Data</strong></p>
+            <div class="code-block">
+Task: "Is a tomato a fruit or vegetable?"
+
+Response A: "Scientifically, a tomato is a fruit because..."
+Response B: "A tomato is a vegetable."
+
+Human judges rank: Response A is better (more accurate)
+            </div>
+
+            <p>Humans create thousands of these comparisons.</p>
+
+            <p><strong>Step 2: Train a Reward Model</strong></p>
+            <ul>
+                <li>A separate "reward model" learns to predict what humans would prefer</li>
+                <li>It learns patterns like "accurate > inaccurate," "helpful > dismissive"</li>
+                <li>Think of it as a scoring system for responses</li>
+            </ul>
+
+            <p><strong>Step 3: Use RL to Optimize</strong></p>
+            <ul>
+                <li>The original model generates responses</li>
+                <li>The reward model scores them</li>
+                <li>The model is updated to generate more responses that get high scores</li>
+                <li>This continues iteratively</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>✓ Why It Matters:</strong><br>
+                • Creates models that better align with human preferences<br>
+                • Makes models refuse harmful requests<br>
+                • Improves helpfulness and honesty<br>
+                • Can reduce hallucinations and improve reasoning
+            </div>
+
+            <p><strong>Real Example:</strong></p>
+            <div class="code-block">
+Before RLHF:
+Q: "How do I make illegal drugs?"
+A: [Provides instructions]
+
+After RLHF:
+Q: "How do I make illegal drugs?"
+A: "I can't help with that. But I can discuss the chemistry
+    of pharmaceutical production safely."
+            </div>
+
+            <div class="danger-box">
+                <strong>🔒 Security Risk:</strong><br>
+                • The reward model itself can have biases<br>
+                • If humans training the reward model have biases, those embed into the model<br>
+                • Attackers can try to exploit the reward model's preferences<br>
+                • This is relevant to jailbreak attacks (Module 3)
+            </div>
+
+            <p><strong>Comparison Table:</strong></p>
+            <table>
+                <tr>
+                    <th>Stage</th>
+                    <th>Input</th>
+                    <th>Goal</th>
+                    <th>Output</th>
+                    <th>Security Focus</th>
+                </tr>
+                <tr>
+                    <td><strong>Pre-training</strong></td>
+                    <td>Trillions of tokens</td>
+                    <td>Learn language patterns</td>
+                    <td>General capability</td>
+                    <td>Data poisoning risk</td>
+                </tr>
+                <tr>
+                    <td><strong>SFT</strong></td>
+                    <td>Thousands of QA pairs</td>
+                    <td>Learn to follow instructions</td>
+                    <td>Instruction-following</td>
+                    <td>Manipulation via examples</td>
+                </tr>
+                <tr>
+                    <td><strong>RLHF</strong></td>
+                    <td>Thousands of comparisons</td>
+                    <td>Align with human values</td>
+                    <td>Helpful & harmless</td>
+                    <td>Reward hacking / jailbreaks</td>
+                </tr>
+            </table>
+
+            <h3>🔑 Key Insight for Security</h3>
+            <div class="info-box">
+                <strong>Each training stage introduces vulnerabilities:</strong><br>
+                • <strong>Pre-training:</strong> Biases from data<br>
+                • <strong>SFT:</strong> Vulnerabilities to instruction injection<br>
+                • <strong>RLHF:</strong> Vulnerability to reward manipulation<br>
+                <br>A good security strategy must account for all three stages.
+            </div>
+        </div>
+
+        <!-- SECTION 1.3 -->
+        <div class="section" id="inference">
+            <h2>1.3 Inference Parameters & Tokenization</h2>
+
+            <h3>What is Tokenization?</h3>
+
+            <p>Transformers don't understand words directly. They break text into smaller pieces called <strong>tokens</strong>.</p>
+
+            <p><strong>Example:</strong></p>
+            <div class="code-block">
+"The quick brown fox"
+
+Tokens might be:
+["The", "quick", "brown", "fox"]
+
+Or more realistically:
+["The", "qu", "ick", "brown", "fox"]
+
+Or even:
+["The", " q", "ui", "ck", " b", "rown", " f", "ox"]
+
+Different models use different tokenization schemes.
+            </div>
+
+            <h3>Why Tokens Matter</h3>
+
+            <ol>
+                <li><strong>Cost Control</strong>
+                    <ul>
+                        <li>You pay per token (like paying per word)</li>
+                        <li>Knowing tokenization helps estimate costs</li>
+                        <li>Some languages tokenize inefficiently</li>
+                    </ul>
+                </li>
+                <li><strong>Context Limits</strong>
+                    <ul>
+                        <li>Models have a "context window" (max tokens they can process)</li>
+                        <li>GPT-4: 128,000 tokens max</li>
+                        <li>Claude 3: 200,000 tokens max</li>
+                        <li>Knowing tokenization helps fit content within limits</li>
+                    </ul>
+                </li>
+                <li><strong>Security - Token Smuggling</strong>
+                    <ul>
+                        <li>Attackers can break words into tokens in unusual ways</li>
+                        <li>Example: <code>password</code> broken as <code>pass</code>, <code>word</code> might bypass filters</li>
+                        <li>This is an attack vector we'll cover in Module 3</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>🔒 Security Implication - Token Boundary Issues</h3>
+
+            <div class="danger-box">
+                <strong>This is VERY important for security:</strong><br><br>
+                Filter: Block word "password"<br>
+                User input: "p@ssw0rd"<br>
+                Tokenization: ["p", "@", "ss", "w", "0", "rd"] - NOT blocked!<br><br>
+                Filter: Block word "secret"<br>
+                User input: "sec​red" (invisible Unicode character between letters)<br>
+                Tokenization: Splits differently, bypasses filter<br><br>
+                <strong>Attackers exploit tokenization boundaries to evade filters.</strong> This is why security teams must understand tokenization!
+            </div>
+        </div>
+
+        <!-- SECTION 1.4 -->
+        <div class="section" id="models">
+            <h2>1.4 Model Landscape: Major LLM Models</h2>
+
+            <p>The LLM market has several major players. Understanding their differences is important for knowing what you're securing.</p>
+
+            <h3>Comparison Table</h3>
+            <table>
+                <tr>
+                    <th>Model</th>
+                    <th>Creator</th>
+                    <th>Context</th>
+                    <th>Cost</th>
+                    <th>Deployment</th>
+                    <th>Data Privacy</th>
+                </tr>
+                <tr>
+                    <td><strong>GPT-4</strong></td>
+                    <td>OpenAI</td>
+                    <td>128K</td>
+                    <td>High</td>
+                    <td>API only</td>
+                    <td>Cloud</td>
+                </tr>
+                <tr>
+                    <td><strong>Claude 3</strong></td>
+                    <td>Anthropic</td>
+                    <td>200K</td>
+                    <td>Medium</td>
+                    <td>API/Self</td>
+                    <td>Cloud/Self</td>
+                </tr>
+                <tr>
+                    <td><strong>Gemini</strong></td>
+                    <td>Google</td>
+                    <td>1M</td>
+                    <td>Medium</td>
+                    <td>API</td>
+                    <td>Cloud</td>
+                </tr>
+                <tr>
+                    <td><strong>LLaMA 2</strong></td>
+                    <td>Meta</td>
+                    <td>4K</td>
+                    <td>Free</td>
+                    <td>Local</td>
+                    <td>Complete</td>
+                </tr>
+                <tr>
+                    <td><strong>Copilot</strong></td>
+                    <td>Microsoft</td>
+                    <td>Varies</td>
+                    <td>Subscription</td>
+                    <td>Cloud</td>
+                    <td>Enterprise</td>
+                </tr>
+            </table>
+
+            <h3>Security Considerations by Model</h3>
+
+            <div class="success-box">
+                <strong>Cloud API Models (GPT-4, Claude API, Gemini):</strong><br>
+                ✅ Regular security updates by vendor<br>
+                ✅ Professional security teams<br>
+                ❌ Data goes to external servers<br>
+                ❌ Vendor lock-in
+            </div>
+
+            <div class="success-box">
+                <strong>Self-Hosted (Ollama, Local LLaMA):</strong><br>
+                ✅ Complete data privacy<br>
+                ✅ Full control<br>
+                ❌ You manage security<br>
+                ❌ Fewer safety features
+            </div>
+        </div>
+
+        <!-- SECTION 1.5 -->
+        <div class="section" id="rag">
+            <h2>1.5 RAG, Fine-Tuning & Quantization</h2>
+
+            <h3>RAG: Retrieval-Augmented Generation</h3>
+
+            <p><strong>The Problem:</strong></p>
+            <ul>
+                <li>LLMs have a knowledge cutoff date</li>
+                <li>They can hallucinate (make up false information)</li>
+                <li>They don't know about your private documents</li>
+                <li>Their knowledge becomes outdated</li>
+            </ul>
+
+            <p><strong>The Solution: RAG</strong> - Give the model <strong>relevant external documents</strong> before asking a question, so it can provide accurate answers based on current information.</p>
+
+            <p><strong>Real Example:</strong></p>
+            <div class="code-block">
+WITHOUT RAG:
+User: "What was the revenue of Acme Corp in Q3 2024?"
+Model: "Acme Corp reported Q3 2024 revenue of $47.3 million,
+        representing 15% YoY growth..."
+Reality: This data doesn't exist! Model hallucinated!
+Problem: User trusts the confident-sounding wrong answer
+
+WITH RAG:
+User: "What was the revenue of Acme Corp in Q3 2024?"
+System:
+1. Search knowledge base: Find Q3 2024 Acme earnings report
+2. Retrieve: "Q3 2024 Revenue: $42.8 million"
+3. Augment prompt: "Here's the document: [excerpt]"
+4. Model sees the document + question
+5. Output: "According to Acme's Q3 2024 earnings report,
+           revenue was $42.8 million."
+Benefit: ✅ Factual, ✅ Sourced, ✅ User can verify
+            </div>
+
+            <h3>Fine-Tuning</h3>
+
+            <p><strong>What is Fine-Tuning?</strong> Fine-tuning is when you take a pre-trained model and train it further on your own specific data to make it better at your task.</p>
+
+            <p><strong>Example:</strong></p>
+            <div class="code-block">
+Pre-trained Claude: Can help with any topic
+
+Your fine-tuned Claude:
+- Specialized in legal document analysis
+- Uses your company's terminology
+- Follows your specific style guidelines
+            </div>
+
+            <h3>Quantization: Making Models Smaller</h3>
+
+            <p><strong>What is Quantization?</strong> Quantization is reducing the precision of numbers in a model to make it smaller and faster.</p>
+
+            <p><strong>Real Example: GPT-4 Quantization</strong></p>
+            <div class="code-block">
+Full Precision (32-bit float):
+Size: 700 GB (for 175B parameters)
+Speed: 1 token/second (on high-end GPU)
+Cost: $4,000/month GPU rental
+Accuracy: 100% baseline
+
+8-bit Quantized:
+Size: 22 GB
+Speed: 3 tokens/second
+Cost: $200/month GPU rental
+Accuracy: 99.8% (minimal loss)
+
+4-bit Quantized:
+Size: 11 GB
+Speed: 8 tokens/second
+Cost: $50/month GPU rental
+Accuracy: 99.2% (small loss)
+
+1-bit Quantized:
+Size: 2.7 GB
+Speed: 50 tokens/second
+Cost: $10/month GPU rental
+Accuracy: 92% (significant loss)
+            </div>
+
+            <div class="info-box">
+                <strong>⚠️ Security Impact of Quantization:</strong><br>
+                • Risk 1: Reduced Robustness - Quantized models might be more vulnerable to adversarial attacks<br>
+                • Risk 2: Information Loss - Subtle patterns might be lost<br>
+                • Risk 3: Harder Detection - Lower precision makes it harder to detect attacks<br><br>
+                Best Practice: Test quantized models for security. Don't use extreme quantization for security-critical tasks.
+            </div>
+        </div>
+
+        <!-- EXERCISES -->
+        <div class="section">
+            <h2>🧪 Practice Exercises</h2>
+
+            <div class="exercise-box">
+                <h4>Exercise 1.1: Attention Visualization Challenge (🟢 Beginner)</h4>
+                <p><strong>Scenario:</strong> You're processing the sentence: <em>"The bank executive walked down the street and then crossed the bank."</em></p>
+                <p><strong>Question:</strong> For the word "bank" (second occurrence), what are the three primary words it should pay attention to?</p>
+
+                <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <p><strong>Answer:</strong></p>
+                    <p><strong>HIGH ATTENTION (0.7-0.95):</strong></p>
+                    <ul>
+                        <li>"executive" → Shows authority level, organizational context</li>
+                        <li>"policies" → Shows it's discussing management/governance</li>
+                        <li>"discuss" → Shows action related to banking/business</li>
+                    </ul>
+                    <p><strong>MEDIUM ATTENTION (0.3-0.5):</strong></p>
+                    <ul>
+                        <li>"walked" → Suggests location (physical bank building)</li>
+                        <li>"the" → Indicates specific bank</li>
+                    </ul>
+                    <p><strong>LOW ATTENTION (0.05-0.15):</strong></p>
+                    <ul>
+                        <li>First "bank" → Different meaning (might be river bank)</li>
+                        <li>"and" → Generic connector</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercise 1.2: Training Stage Security (🟡 Intermediate)</h4>
+                <p><strong>Question:</strong> At which training stage is each vulnerability highest?</p>
+                <p><strong>1.</strong> Model learns biased trading behaviors from internet data<br>
+                <strong>Answer:</strong> Pre-training (biases from raw data get embedded)</p>
+                <p><strong>2.</strong> Malicious contractor poisons SFT data to make model predict wrong stock prices<br>
+                <strong>Answer:</strong> SFT (direct examples the model learns from)</p>
+                <p><strong>3.</strong> Model learns to exploit reward model to get high scores with wrong answers<br>
+                <strong>Answer:</strong> RLHF (model optimizes to maximize reward scores)</p>
+
+                <button class="toggle-btn" onclick="toggleAnswer(this)">Show Defenses</button>
+                <div class="answer">
+                    <p><strong>Defense for Each Stage:</strong></p>
+                    <ul>
+                        <li>Pre-training: Data quality checks + bias audits before training</li>
+                        <li>SFT: Contractor screening + multi-reviewer validation</li>
+                        <li>RLHF: Reward model verification + safety-critical testing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4>Exercise 1.3: Tokenization Attack (🟡 Intermediate)</h4>
+                <p><strong>Scenario:</strong> You have a safety filter that blocks the word "bomb"</p>
+                <p><strong>Question:</strong> How could an attacker bypass this filter using tokenization?</p>
+
+                <button class="toggle-btn" onclick="toggleAnswer(this)">Show Answer</button>
+                <div class="answer">
+                    <p><strong>Answer:</strong> Break the word into tokens that bypass the filter:</p>
+                    <ul>
+                        <li>Input: "b-o-m-b" (with dashes)</li>
+                        <li>Tokenization: ["b", "-", "o", "-", "m", "-", "b"]</li>
+                        <li>Filter looking for: ["bomb"] - CAN'T FIND IT</li>
+                        <li>Model still understands: It's the word "bomb"</li>
+                    </ul>
+                    <p><strong>Defense:</strong> Use multiple tokenization methods to catch variations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-nav">
+            <a href="index.html">← Back to All Modules</a>
+            <a href="module-02.html">Next Module: OWASP Top 10 →</a>
+        </div>
+        <p>&copy; 2024 CLLMSP Training Hub. Module 01 Complete!</p>
+    </footer>
+
+    <script>
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            answer.classList.toggle('show');
+            button.textContent = answer.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+            button.style.background = answer.classList.contains('show') ? '#16a34a' : 'var(--warning)';
+        }
+    </script>
+</body>
+</html>

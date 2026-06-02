@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 05: Data Privacy & Regulatory Compliance | CLLMSP Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 50%, #0984e3 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .module-number {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 4px solid #16a085;
+        }
+
+        .toc h2 {
+            color: #16a085;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: #16a085;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .toc a:hover {
+            margin-left: 10px;
+            color: #0984e3;
+        }
+
+        .section {
+            margin: 40px 0;
+            scroll-margin-top: 100px;
+        }
+
+        .section h2 {
+            color: #16a085;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #d5f4e6;
+        }
+
+        .section h3 {
+            color: #1abc9c;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            margin-top: 30px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-box, .danger-box, .success-box, .example-box {
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .info-box {
+            border-left-color: #3498db;
+            background-color: #ecf0f1;
+        }
+
+        .danger-box {
+            border-left-color: #e74c3c;
+            background-color: #fadbd8;
+        }
+
+        .success-box {
+            border-left-color: #27ae60;
+            background-color: #d5f4e6;
+        }
+
+        .example-box {
+            border-left-color: #f39c12;
+            background-color: #fef5e7;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: #16a085;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background: #f0f0f0;
+        }
+
+        .regulation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .regulation-card {
+            background: white;
+            border: 2px solid #16a085;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .regulation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(22, 160, 133, 0.2);
+        }
+
+        .regulation-card h4 {
+            color: #16a085;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .regulation-card p {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .exercise-section {
+            background: linear-gradient(135deg, #d5f4e6 0%, #e8f8f5 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border-left: 4px solid #16a085;
+        }
+
+        .exercise {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #16a085;
+        }
+
+        .exercise-number {
+            color: #16a085;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .exercise-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .exercise-difficulty {
+            display: inline-block;
+            background: #16a085;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .toggle-answer {
+            background: #16a085;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-answer:hover {
+            background: #0984e3;
+            transform: translateY(-2px);
+        }
+
+        .answer {
+            display: none;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .footer-nav {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .nav-button {
+            background: #16a085;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .nav-button:hover {
+            background: #0984e3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(22, 160, 133, 0.3);
+        }
+
+        .nav-button.secondary {
+            background: #95a5a6;
+        }
+
+        .nav-button.secondary:hover {
+            background: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .section h2 {
+                font-size: 1.4em;
+            }
+
+            .regulation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .nav-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Module 05
+            </div>
+            <div class="module-number">Module 05</div>
+            <h1>Data Privacy & Regulatory Compliance</h1>
+            <p class="subtitle">Protecting Personal Data and Meeting Global Privacy Requirements for AI Systems</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#overview">5.1 Overview: Data Privacy in AI</a></li>
+                    <li><a href="#gdpr">5.2 GDPR - General Data Protection Regulation</a></li>
+                    <li><a href="#ccpa">5.3 CCPA - California Consumer Privacy Act</a></li>
+                    <li><a href="#hipaa">5.4 HIPAA - Health Insurance Portability and Accountability Act</a></li>
+                    <li><a href="#pii-handling">5.5 PII Handling and Data Minimization</a></li>
+                    <li><a href="#consent">5.6 Consent and Data Subject Rights</a></li>
+                    <li><a href="#practical">5.7 Practical Implementation</a></li>
+                    <li><a href="#exercises">Practice Exercises</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 5.1: Overview -->
+            <div class="section" id="overview">
+                <h2>5.1 Overview: Data Privacy in AI</h2>
+
+                <p>Data privacy is fundamental to responsible AI. Most LLM applications process personal information—names, emails, medical records, financial data. Mishandling this data violates regulations and harms users.</p>
+
+                <div class="info-box">
+                    <strong>🔐 Why Data Privacy Matters for AI</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Legal Risk:</strong> Fines up to $30M or 6% of revenue (GDPR)</li>
+                        <li><strong>Reputational Risk:</strong> Privacy breaches damage trust</li>
+                        <li><strong>Ethical Risk:</strong> Mishandling data violates user autonomy</li>
+                        <li><strong>Security Risk:</strong> Personal data attracts thieves</li>
+                    </ul>
+                </div>
+
+                <h3>Global Privacy Landscape</h3>
+
+                <p>Different regions have different privacy laws. A global company must comply with all of them:</p>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Region</th>
+                        <th>Law</th>
+                        <th>Scope</th>
+                        <th>Max Fine</th>
+                    </tr>
+                    <tr>
+                        <td><strong>EU</strong></td>
+                        <td>GDPR</td>
+                        <td>All personal data processing</td>
+                        <td>€30M or 6% revenue</td>
+                    </tr>
+                    <tr>
+                        <td><strong>California</strong></td>
+                        <td>CCPA / CPRA</td>
+                        <td>Residents' personal information</td>
+                        <td>$7,500 per violation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>USA Healthcare</strong></td>
+                        <td>HIPAA</td>
+                        <td>Protected health information</td>
+                        <td>$1.5M per violation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Brazil</strong></td>
+                        <td>LGPD</td>
+                        <td>Personal data of residents</td>
+                        <td>Up to 2% revenue</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section 5.2: GDPR -->
+            <div class="section" id="gdpr">
+                <h2>5.2 GDPR - General Data Protection Regulation</h2>
+
+                <p>GDPR is the strictest privacy law globally. It applies to any organization processing data of EU residents, regardless of where the organization is located.</p>
+
+                <h3>Six Core GDPR Principles</h3>
+
+                <div class="regulation-grid">
+                    <div class="regulation-card">
+                        <h4>1. Lawfulness</h4>
+                        <p>Processing must be lawful (based on consent, contract, legal obligation, or legitimate interest).</p>
+                    </div>
+                    <div class="regulation-card">
+                        <h4>2. Fairness</h4>
+                        <p>Processing must be fair and transparent to data subjects.</p>
+                    </div>
+                    <div class="regulation-card">
+                        <h4>3. Transparency</h4>
+                        <p>Users must be informed about data collection and use.</p>
+                    </div>
+                    <div class="regulation-card">
+                        <h4>4. Purpose Limitation</h4>
+                        <p>Data can only be used for the original purpose specified.</p>
+                    </div>
+                    <div class="regulation-card">
+                        <h4>5. Data Minimization</h4>
+                        <p>Collect only data necessary for the purpose.</p>
+                    </div>
+                    <div class="regulation-card">
+                        <h4>6. Storage Limitation</h4>
+                        <p>Keep data only as long as necessary.</p>
+                    </div>
+                </div>
+
+                <h3>Key GDPR Rights for Data Subjects</h3>
+
+                <div class="success-box">
+                    <strong>✅ Important GDPR Rights</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Right to Access:</strong> Users can request a copy of their data</li>
+                        <li><strong>Right to Rectification:</strong> Users can correct inaccurate data</li>
+                        <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> Users can request deletion</li>
+                        <li><strong>Right to Data Portability:</strong> Users can get their data in a portable format</li>
+                        <li><strong>Right to Object:</strong> Users can object to processing</li>
+                        <li><strong>Rights Related to Automated Decision Making:</strong> Users can object to decisions made solely by algorithms</li>
+                    </ul>
+                </div>
+
+                <h3>GDPR Compliance for LLM Applications</h3>
+
+                <div class="example-box">
+                    <strong>Example: Chatbot Compliance</strong>
+                    <p><strong>Scenario:</strong> Building a customer support chatbot that retains conversation history.</p>
+                    <p><strong>GDPR Issues:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Conversations contain personal information</li>
+                        <li>Data must be kept only as long as needed</li>
+                        <li>Users must be informed about data retention</li>
+                        <li>Users must have right to delete their conversations</li>
+                    </ul>
+                    <p><strong>GDPR-Compliant Implementation:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Clear privacy notice before conversation starts</li>
+                        <li>Obtain explicit consent for data retention</li>
+                        <li>Auto-delete conversations after 90 days (unless user opts for longer)</li>
+                        <li>Allow users to request deletion any time</li>
+                        <li>Implement deletion in system (not just hiding)</li>
+                    </ul>
+                </div>
+
+                <div class="danger-box">
+                    <strong>⚠️ GDPR & LLMs: Special Concerns</strong>
+                    <p>GDPR creates unique challenges for LLMs:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Training Data:</strong> If training data contained EU residents' personal data, GDPR applies to that too</li>
+                        <li><strong>Retention:</strong> GDPR requires you justify how long you keep data</li>
+                        <li><strong>Right to be Forgotten:</strong> If someone trained on your model requests deletion, what do you do?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5.3: CCPA -->
+            <div class="section" id="ccpa">
+                <h2>5.3 CCPA - California Consumer Privacy Act</h2>
+
+                <p>CCPA grants California residents privacy rights similar to GDPR. The updated CPRA (California Privacy Rights Act) became effective in 2023 with stronger requirements.</p>
+
+                <h3>CCPA vs GDPR: Key Differences</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspect</th>
+                        <th>GDPR</th>
+                        <th>CCPA/CPRA</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Scope</strong></td>
+                        <td>All personal data processing</td>
+                        <td>Information of California residents</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consent Model</strong></td>
+                        <td>Opt-in (must get consent first)</td>
+                        <td>Opt-out (can use data unless user refuses)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sensitive Data</strong></td>
+                        <td>Extra protections required</td>
+                        <td>CPRA now requires opt-in for sensitive data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fines</strong></td>
+                        <td>Up to 6% of revenue</td>
+                        <td>$2,500-$7,500 per violation</td>
+                    </tr>
+                </table>
+
+                <h3>CCPA Core Rights</h3>
+
+                <div class="success-box">
+                    <strong>✅ CCPA Rights Granted to Californians</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Right to Know:</strong> What data you collect and how you use it</li>
+                        <li><strong>Right to Delete:</strong> Request deletion of their personal information</li>
+                        <li><strong>Right to Opt-Out:</strong> Stop selling/sharing their data</li>
+                        <li><strong>Right to Non-Discrimination:</strong> Can't be penalized for exercising privacy rights</li>
+                        <li><strong>Right to Correct:</strong> Correct inaccurate information (in CPRA)</li>
+                    </ul>
+                </div>
+
+                <h3>CCPA & AI: The Profiling Concern</h3>
+
+                <div class="example-box">
+                    <strong>Example: CCPA and Behavioral Targeting</strong>
+                    <p><strong>Scenario:</strong> Your app uses an LLM to create user profiles for personalized marketing.</p>
+                    <p><strong>CCPA Issue:</strong> Creating profiles about users is "selling" data in CCPA terms.</p>
+                    <p><strong>Compliance:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Must disclose that you're creating profiles</li>
+                        <li>Users can opt-out of profiling</li>
+                        <li>Can't discriminate against users who opt out</li>
+                        <li>Must respond to data deletion requests (removes them from future profiling)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5.4: HIPAA -->
+            <div class="section" id="hipaa">
+                <h2>5.4 HIPAA - Health Insurance Portability and Accountability Act</h2>
+
+                <p>HIPAA protects Protected Health Information (PHI) in the US. If your LLM application handles any health data, HIPAA applies.</p>
+
+                <h3>What HIPAA Covers</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Type of Data</th>
+                        <th>Covered?</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td>Medical records and histories</td>
+                        <td>✓ Yes</td>
+                        <td>Diagnosis, treatment, medication</td>
+                    </tr>
+                    <tr>
+                        <td>Health insurance claims</td>
+                        <td>✓ Yes</td>
+                        <td>Insurance company information</td>
+                    </tr>
+                    <tr>
+                        <td>Biometric data</td>
+                        <td>✓ Yes</td>
+                        <td>DNA, X-rays, health test results</td>
+                    </tr>
+                    <tr>
+                        <td>Payment information for health services</td>
+                        <td>✓ Yes</td>
+                        <td>Medical bill payment history</td>
+                    </tr>
+                    <tr>
+                        <td>General fitness/wellness data</td>
+                        <td>✗ No (unless linked to healthcare)</td>
+                        <td>Gym membership, fitness tracker</td>
+                    </tr>
+                </table>
+
+                <h3>HIPAA Security Rule Requirements</h3>
+
+                <div class="success-box">
+                    <strong>✅ Technical Safeguards Required</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Encryption:</strong> PHI must be encrypted in transit and at rest</li>
+                        <li><strong>Access Controls:</strong> Only authorized users can access PHI</li>
+                        <li><strong>Audit Logs:</strong> All access to PHI must be logged and auditable</li>
+                        <li><strong>Integrity Controls:</strong> Systems to verify PHI hasn't been altered</li>
+                        <li><strong>Transmission Security:</strong> Secure channels for moving PHI</li>
+                    </ul>
+                </div>
+
+                <h3>LLMs and HIPAA: Special Concerns</h3>
+
+                <div class="danger-box">
+                    <strong>⚠️ HIPAA Challenges with LLMs</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Training Data Risks:</strong> If LLM was trained on medical data, HIPAA still applies to that training data</li>
+                        <li><strong>Data Retention:</strong> HIPAA requires detailed logs of who accessed what, when</li>
+                        <li><strong>Model Transparency:</strong> HIPAA requires ability to explain decisions to patients</li>
+                        <li><strong>Breach Notification:</strong> Any unencrypted access to PHI must be reported to affected individuals</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <strong>Example: HIPAA-Compliant Medical Chatbot</strong>
+                    <p><strong>Must Implement:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>End-to-end encryption for patient messages</li>
+                        <li>User authentication (not just session tokens)</li>
+                        <li>Audit logging: every message access logged with timestamp and accessor</li>
+                        <li>Data retention policy: delete after 90 days unless patient requests keep</li>
+                        <li>Breach response: if hacked, notify affected patients within 60 days</li>
+                        <li>Business Associate Agreement (BAA) with LLM provider (if using third-party service)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5.5: PII Handling -->
+            <div class="section" id="pii-handling">
+                <h2>5.5 PII Handling and Data Minimization</h2>
+
+                <h3>What Counts as PII (Personally Identifiable Information)?</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Category</th>
+                        <th>Examples</th>
+                        <th>Sensitivity Level</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Direct Identifiers</strong></td>
+                        <td>Name, email, phone, SSN, passport</td>
+                        <td>Very High</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quasi-Identifiers</strong></td>
+                        <td>ZIP code, birthdate, gender</td>
+                        <td>High (combined with other data)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sensitive Data</strong></td>
+                        <td>Medical history, financial records, biometrics</td>
+                        <td>Critical</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Usage Data</strong></td>
+                        <td>Browsing history, search queries, location</td>
+                        <td>Medium-High</td>
+                    </tr>
+                </table>
+
+                <h3>Data Minimization Principle</h3>
+
+                <p>Collect only data you need for the specific purpose. Every data point creates risk.</p>
+
+                <div class="success-box">
+                    <strong>✅ Data Minimization in Practice</strong>
+                    <p><strong>Bad Approach:</strong> "Collect everything, we might need it later"</p>
+                    <div class="code-block">def signup(request):
+    # Collects too much data - huge privacy risk
+    user_data = {
+        "email": request.POST['email'],
+        "password": request.POST['password'],
+        "phone": request.POST['phone'],  # Not needed for login
+        "ssn": request.POST['ssn'],  # Not needed
+        "medical_history": request.POST['med_hist']  # Not needed
+    }
+
+# Better Approach: Collect only what's necessary
+def signup_minimal(request):
+    # Only collect email and password
+    user_data = {
+        "email": request.POST['email'],
+        "password": request.POST['password']
+    }
+    # If phone number needed later, ask for it when required</div>
+
+                    <p><strong>Benefits:</strong> Less storage, less risk, clearer purpose, better compliance</p>
+                </div>
+            </div>
+
+            <!-- Section 5.6: Consent -->
+            <div class="section" id="consent">
+                <h2>5.6 Consent and Data Subject Rights</h2>
+
+                <h3>Consent Models</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Model</th>
+                        <th>How It Works</th>
+                        <th>Legal Jurisdiction</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Opt-In (Explicit)</strong></td>
+                        <td>User must give permission before data use</td>
+                        <td>GDPR (EU), HIPAA</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Opt-Out (Implicit)</strong></td>
+                        <td>Can use data unless user refuses</td>
+                        <td>CCPA (traditional), CPRA (for sensitive)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Legitimate Interest</strong></td>
+                        <td>Use data if benefit outweighs privacy risk</td>
+                        <td>GDPR (limited cases)</td>
+                    </tr>
+                </table>
+
+                <h3>Implementing Consent for LLM Applications</h3>
+
+                <div class="success-box">
+                    <strong>✅ Best Practices for Consent</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Granular Consent:</strong> Separate consent for separate uses (marketing, analytics, training)</li>
+                        <li><strong>Clear Language:</strong> Explain in plain language what you'll do with data</li>
+                        <li><strong>Easy Withdrawal:</strong> Users can withdraw consent anytime</li>
+                        <li><strong>No Dark Patterns:</strong> Don't make it harder to opt-out than opt-in</li>
+                        <li><strong>Document Proof:</strong> Keep records of when consent was given</li>
+                    </ul>
+                </div>
+
+                <h3>Data Subject Rights: How to Implement</h3>
+
+                <div class="example-box">
+                    <strong>Example: Handling "Right to Be Forgotten"</strong>
+                    <p><strong>User Request:</strong> "Delete all my data from your system"</p>
+                    <p><strong>Implementation:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Verify user identity (confirm it's really them)</li>
+                        <li>Find all data associated with user (database, backups, logs)</li>
+                        <li>Delete data securely (not just hiding/archiving)</li>
+                        <li>Delete from third parties (vendors, analytics, backups)</li>
+                        <li>Special case: Can't delete if data needed for legal compliance</li>
+                        <li>Respond to user within 30 days (GDPR requirement)</li>
+                        <li>Log the deletion for audit</li>
+                    </ul>
+                </div>
+
+                <div class="danger-box">
+                    <strong>⚠️ The LLM Training Data Problem</strong>
+                    <p>GDPR right to be forgotten creates a challenge with LLMs:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>If personal data was used to train the model, technically it's still "stored" in model weights</li>
+                        <li>Extracting individual training examples from models is hard but possible</li>
+                        <li>Current practice: Document what training data was used and retrain if needed</li>
+                        <li>Emerging technique: "Machine unlearning" to remove specific data from models</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5.7: Practical -->
+            <div class="section" id="practical">
+                <h2>5.7 Practical Implementation</h2>
+
+                <h3>Privacy by Design: Building Privacy into LLM Applications</h3>
+
+                <div class="success-box">
+                    <strong>✅ Privacy-First Architecture</strong>
+                    <div class="code-block">class PrivacyFirstLLMApp:
+    def __init__(self):
+        # 1. Data minimization at the start
+        self.COLLECTED_FIELDS = ["email", "username"]
+        self.SENSITIVE_FIELDS = ["password"]
+
+        # 2. Encryption for sensitive data
+        self.encryptor = AES_Encryptor()
+
+        # 3. Data retention limits
+        self.RETENTION_DAYS = 90
+
+        # 4. Access logging
+        self.access_log = DatabaseLog()
+
+    def collect_user_data(self, user_input):
+        # Only keep what's needed
+        minimal_data = {
+            "email": user_input.get("email"),
+            "username": user_input.get("username")
+        }
+        return minimal_data
+
+    def encrypt_sensitive(self, password):
+        return self.encryptor.encrypt(password)
+
+    def log_access(self, user_id, action):
+        self.access_log.record({
+            "user_id": user_id,
+            "action": action,
+            "timestamp": datetime.now(),
+            "accessor": "system"
+        })
+
+    def delete_user_data(self, user_id):
+        # Permanently delete, not just hide
+        self.database.delete_user(user_id)
+        self.access_log.record({
+            "user_id": user_id,
+            "action": "DELETED",
+            "timestamp": datetime.now()
+        })
+                </div>
+                </div>
+
+            <!-- Practice Exercises -->
+            <div class="exercise-section" id="exercises">
+                <h2>📝 Practice Exercises</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 5.1</div>
+                    <div class="exercise-title">Identifying Applicable Privacy Laws</div>
+                    <div class="exercise-difficulty">Beginner</div>
+
+                    <p><strong>Task:</strong> For each scenario, identify which privacy laws apply:</p>
+
+                    <ol style="margin-left: 20px;">
+                        <li>A chatbot serving customers worldwide, including EU residents</li>
+                        <li>A health diagnostic AI used only in hospitals in Texas</li>
+                        <li>A productivity app used only by California employees</li>
+                        <li>A recommendation engine for a Brazilian e-commerce site</li>
+                    </ol>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex5-1')">Show Answer</button>
+                    <div class="answer" id="ex5-1">
+                        <strong>✓ Correct Answers:</strong>
+                        <p><strong>1. Chatbot serving worldwide:</strong> GDPR (for EU users), CCPA (for California), LGPD (for Brazil), etc.</p>
+                        <p><strong>2. Health diagnostic AI in Texas:</strong> HIPAA (because it's health data), potentially state-level laws, GDPR if processing EU resident data</p>
+                        <p><strong>3. Productivity app for California employees:</strong> CCPA (for California residents), company employment laws</p>
+                        <p><strong>4. Recommendation engine in Brazil:</strong> LGPD (Brazil's privacy law), GDPR if EU data involved</p>
+                        <p><strong>Key Insight:</strong> Geography matters. If you touch any personal data from a specific region, that region's law applies.</p>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 5.2</div>
+                    <div class="exercise-title">Data Minimization in Practice</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Review this data collection form and identify what's unnecessary. Recommend what to keep.</p>
+
+                    <div class="code-block">User Signup Form Collects:
+- Full Name
+- Email Address
+- Phone Number
+- Date of Birth
+- Social Security Number
+- Employment History
+- Income Level
+- Favorite Colors
+- Medical Conditions
+- Relationship Status</div>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex5-2')">Show Answer</button>
+                    <div class="answer" id="ex5-2">
+                        <strong>✓ Data Minimization Analysis:</strong>
+                        <p><strong>Necessary for basic account:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Email Address (for login and contact)</li>
+                        </ul>
+                        <p><strong>Conditionally Necessary:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Phone Number (only if 2FA authentication needed)</li>
+                        </ul>
+                        <p><strong>Unnecessary and Should Be Deleted:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Full Name (nice to have but not needed)</li>
+                            <li>Date of Birth (not needed for account)</li>
+                            <li>Social Security Number (NEVER collect unless legally required)</li>
+                            <li>Employment History (not relevant)</li>
+                            <li>Income Level (privacy risk)</li>
+                            <li>Favorite Colors (not relevant)</li>
+                            <li>Medical Conditions (subject to HIPAA regulations)</li>
+                            <li>Relationship Status (not relevant)</li>
+                        </ul>
+                        <p><strong>Result:</strong> Keep only Email. Add phone as optional for 2FA. Saves storage, reduces risk, improves compliance.</p>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 5.3</div>
+                    <div class="exercise-title">Implementing Data Subject Rights</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Design a system for handling GDPR data access requests. What technical and operational steps are needed?</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex5-3')">Show Answer</button>
+                    <div class="answer" id="ex5-3">
+                        <strong>✓ GDPR Data Access Request System:</strong>
+                        <p><strong>Technical Steps:</strong></p>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Identity Verification:</strong> Confirm requester is legitimate data subject (email verification, password confirmation)</li>
+                            <li><strong>Data Discovery:</strong> Find all data across systems:
+                                <ul style="margin-left: 20px;">
+                                    <li>User profile database</li>
+                                    <li>Transaction logs</li>
+                                    <li>Analytics data</li>
+                                    <li>Third-party vendor records</li>
+                                    <li>Backup systems</li>
+                                </ul>
+                            </li>
+                            <li><strong>Data Compilation:</strong> Gather all data into portable format (JSON, CSV)</li>
+                            <li><strong>Encryption & Delivery:</strong> Send via secure channel (password-protected link)</li>
+                            <li><strong>Logging:</strong> Record request, response, and date</li>
+                        </ol>
+                        <p><strong>Operational Steps:</strong></p>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Request Receipt:</strong> Acknowledge request within 5 days</li>
+                            <li><strong>Processing Time:</strong> Respond within 30 days (GDPR requirement)</li>
+                            <li><strong>Complex Cases:</strong> Can extend 2 months for complex requests</li>
+                            <li><strong>Free Service:</strong> First access per year is free</li>
+                            <li><strong>Reasonable Requests:</strong> Can charge if requests are manifestly unfounded</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 5.4</div>
+                    <div class="exercise-title">HIPAA Compliance for Medical LLM</div>
+                    <div class="exercise-difficulty">Advanced</div>
+
+                    <p><strong>Task:</strong> You're deploying an LLM-based diagnostic assistant in a hospital. List all HIPAA compliance measures needed.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex5-4')">Show Answer</button>
+                    <div class="answer" id="ex5-4">
+                        <strong>✓ HIPAA Compliance Measures:</strong>
+                        <p><strong>Administrative Safeguards:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Designated HIPAA Privacy Officer responsible for compliance</li>
+                            <li>Risk analysis documenting privacy risks specific to LLM usage</li>
+                            <li>Training for all staff accessing patient data</li>
+                            <li>Business Associate Agreements (BAAs) with all vendors</li>
+                        </ul>
+                        <p><strong>Physical Safeguards:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Secure data center with access controls</li>
+                            <li>Surveillance and monitoring of server rooms</li>
+                            <li>Secure disposal of old hardware</li>
+                        </ul>
+                        <p><strong>Technical Safeguards:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>End-to-end encryption for patient communications</li>
+                            <li>Strong authentication (not just passwords, use 2FA)</li>
+                            <li>Access controls - only authorized clinicians can access patient data</li>
+                            <li>Complete audit logging - every access to PHI logged</li>
+                            <li>Data integrity - system to detect if PHI has been modified</li>
+                        </ul>
+                        <p><strong>Breach Notification Procedures:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Incident response plan if breach occurs</li>
+                            <li>Notify affected patients within 60 days</li>
+                            <li>Notify HHS if more than 500 residents affected</li>
+                            <li>Maintain breach documentation for 6 years</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+            <a href="module-04.html" class="nav-button secondary">← Previous Module</a>
+            <a href="index.html" class="nav-button secondary">Back to Index</a>
+            <a href="module-06.html" class="nav-button">Next Module →</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerElement = document.getElementById(id);
+            answerElement.classList.toggle('show');
+
+            const button = event.target;
+            if (answerElement.classList.contains('show')) {
+                button.textContent = 'Hide Answer';
+            } else {
+                button.textContent = 'Show Answer';
+            }
+        }
+    </script>
+</body>
+</html>

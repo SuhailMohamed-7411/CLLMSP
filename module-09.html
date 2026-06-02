@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 09: Identity, Access Control & Incident Response | CLLMSP Training</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #8e44ad 0%, #7d3c98 50%, #6c3483 100%); color: white; padding: 60px 40px; text-align: center; }
+        .breadcrumb { font-size: 12px; opacity: 0.9; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .breadcrumb a { color: white; text-decoration: none; opacity: 0.8; }
+        .breadcrumb a:hover { opacity: 1; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; font-weight: 700; }
+        .header .subtitle { font-size: 1.2em; opacity: 0.95; font-weight: 300; }
+        .module-number { display: inline-block; background: rgba(255, 255, 255, 0.2); padding: 5px 15px; border-radius: 20px; font-size: 12px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .content { padding: 50px 40px; }
+        .toc { background: #f8f9fa; padding: 30px; border-radius: 10px; margin-bottom: 40px; border-left: 4px solid #8e44ad; }
+        .toc h2 { color: #8e44ad; margin-bottom: 15px; font-size: 1.3em; }
+        .toc ul { list-style: none; }
+        .toc li { margin: 10px 0; padding-left: 20px; }
+        .toc a { color: #8e44ad; text-decoration: none; font-weight: 500; transition: all 0.3s ease; }
+        .toc a:hover { margin-left: 10px; color: #6c3483; }
+        .section { margin: 40px 0; scroll-margin-top: 100px; }
+        .section h2 { color: #8e44ad; font-size: 1.8em; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #f3e6ff; }
+        .section h3 { color: #7d3c98; font-size: 1.3em; margin: 25px 0 15px 0; }
+        .section p { margin-bottom: 15px; text-align: justify; }
+        .info-box, .danger-box, .success-box, .example-box { padding: 20px; margin: 20px 0; border-left: 4px solid; border-radius: 5px; background-color: #f9f9f9; }
+        .info-box { border-left-color: #3498db; background-color: #ecf0f1; }
+        .danger-box { border-left-color: #e74c3c; background-color: #fadbd8; }
+        .success-box { border-left-color: #27ae60; background-color: #d5f4e6; }
+        .example-box { border-left-color: #f39c12; background-color: #fef5e7; }
+        .code-block { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 15px 0; font-family: 'Courier New', monospace; font-size: 0.9em; line-height: 1.5; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .comparison-table th { background: #8e44ad; color: white; padding: 15px; text-align: left; font-weight: 600; }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid #ddd; }
+        .comparison-table tr:nth-child(even) { background: #f9f9f9; }
+        .exercise-section { background: linear-gradient(135deg, #f3e6ff 0%, #ede1ff 100%); padding: 30px; border-radius: 10px; margin-top: 40px; border-left: 4px solid #8e44ad; }
+        .exercise { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #8e44ad; }
+        .exercise-number { color: #8e44ad; font-weight: 700; font-size: 1.1em; margin-bottom: 10px; }
+        .exercise-title { font-size: 1.1em; font-weight: 600; margin-bottom: 10px; color: #2c3e50; }
+        .exercise-difficulty { display: inline-block; background: #8e44ad; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; margin-bottom: 15px; font-weight: 600; }
+        .toggle-answer { background: #8e44ad; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; margin-top: 10px; transition: all 0.3s ease; }
+        .toggle-answer:hover { background: #7d3c98; transform: translateY(-2px); }
+        .answer { display: none; background: #f9f9f9; padding: 15px; margin-top: 15px; border-radius: 5px; border-left: 4px solid #27ae60; }
+        .answer.show { display: block; }
+        .footer-nav { background: #f8f9fa; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 1px solid #ddd; }
+        .nav-button { background: #8e44ad; color: white; padding: 12px 24px; border-radius: 5px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1em; }
+        .nav-button:hover { background: #7d3c98; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3); }
+        .nav-button.secondary { background: #95a5a6; }
+        .nav-button.secondary:hover { background: #7f8c8d; }
+        @media (max-width: 768px) { .header { padding: 40px 20px; } .header h1 { font-size: 1.8em; } .content { padding: 30px 20px; } .section h2 { font-size: 1.4em; } .footer-nav { flex-direction: column; padding: 20px; } .nav-button { width: 100%; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / Module 09
+            </div>
+            <div class="module-number">Module 09</div>
+            <h1>Identity, Access Control & Incident Response</h1>
+            <p class="subtitle">Managing Access, Detecting Threats, and Responding to Security Incidents</p>
+        </div>
+
+        <div class="content">
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#overview">9.1 Identity & Access Management (IAM)</a></li>
+                    <li><a href="#authentication">9.2 Authentication Methods</a></li>
+                    <li><a href="#authorization">9.3 Authorization & RBAC</a></li>
+                    <li><a href="#monitoring">9.4 Security Monitoring & Detection</a></li>
+                    <li><a href="#incident">9.5 Incident Response Framework</a></li>
+                    <li><a href="#recovery">9.6 Recovery & Lessons Learned</a></li>
+                    <li><a href="#exercises">Practice Exercises</a></li>
+                </ul>
+            </div>
+
+            <div class="section" id="overview">
+                <h2>9.1 Identity & Access Management (IAM)</h2>
+
+                <p>IAM controls who can access what resources and what they can do with them. It's the foundation of security—if access control is broken, everything else falls apart.</p>
+
+                <div class="info-box">
+                    <strong>🔐 IAM Core Principles</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Least Privilege:</strong> Users have minimum permissions needed</li>
+                        <li><strong>Separation of Duties:</strong> Critical actions require multiple people</li>
+                        <li><strong>Accountability:</strong> All actions are logged and traceable</li>
+                        <li><strong>Regular Review:</strong> Permissions audited and updated</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="authentication">
+                <h2>9.2 Authentication Methods</h2>
+
+                <h3>Authentication Mechanisms</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Method</th>
+                        <th>Strength</th>
+                        <th>Implementation</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Password</strong></td>
+                        <td>Low</td>
+                        <td>Hash with bcrypt, enforce strong policies</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Multi-Factor Auth (MFA)</strong></td>
+                        <td>High</td>
+                        <td>Combine 2+ factors (password + TOTP/SMS)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Biometric</strong></td>
+                        <td>Very High</td>
+                        <td>Fingerprint, face recognition</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hardware Tokens</strong></td>
+                        <td>Very High</td>
+                        <td>YubiKey, security keys</td>
+                    </tr>
+                </table>
+
+                <div class="success-box">
+                    <strong>✅ Password Security Best Practices</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Hash passwords with bcrypt (not SHA-256)</li>
+                        <li>Enforce minimum 12 characters</li>
+                        <li>Require MFA for sensitive accounts</li>
+                        <li>Implement rate limiting on login attempts</li>
+                        <li>Monitor for compromised passwords</li>
+                    </ul>
+                </div>
+
+                <div class="danger-box">
+                    <strong>⚠️ Common Authentication Flaws</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Storing passwords in plain text</li>
+                        <li>Using weak hashing algorithms</li>
+                        <li>No rate limiting on login</li>
+                        <li>Session tokens that never expire</li>
+                        <li>Storing secrets in code/config</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="authorization">
+                <h2>9.3 Authorization & RBAC</h2>
+
+                <h3>Role-Based Access Control (RBAC)</h3>
+
+                <div class="example-box">
+                    <strong>Example: RBAC for LLM Application</strong>
+                    <div class="code-block">Roles:
+- User: Can only see their own data
+- Analyst: Can read reports, export data
+- Admin: Full access
+- Auditor: Read-only access to all logs
+
+Implementation:
+- Check role before every operation
+- Log access attempts (success/failure)
+- Review permissions quarterly
+- Remove unused accounts
+                    </div>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ RBAC Implementation</strong>
+                    <div class="code-block">class AuthorizationCheck:
+    def check_permission(self, user_id, resource, action):
+        role = self.get_user_role(user_id)
+        permissions = self.get_role_permissions(role)
+
+        if (resource, action) in permissions:
+            self.log_access(user_id, resource, action, "ALLOWED")
+            return True
+        else:
+            self.log_access(user_id, resource, action, "DENIED")
+            return False
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="monitoring">
+                <h2>9.4 Security Monitoring & Detection</h2>
+
+                <h3>What to Monitor</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Event Type</th>
+                        <th>What It Indicates</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Failed Login Attempts</strong></td>
+                        <td>Brute force attack or forgotten password</td>
+                        <td>Alert after 5 failures, lock account</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Unusual Access Patterns</strong></td>
+                        <td>Compromised account or malicious insider</td>
+                        <td>Investigate and revoke if suspicious</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Large Data Exports</strong></td>
+                        <td>Data exfiltration attempt</td>
+                        <td>Alert immediately, review user</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Privilege Escalation</strong></td>
+                        <td>Attempt to gain higher permissions</td>
+                        <td>Alert immediately, disable account</td>
+                    </tr>
+                </table>
+
+                <div class="success-box">
+                    <strong>✅ Security Information & Event Management (SIEM)</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Centralize all logs in one place</li>
+                        <li>Set up alerts for suspicious patterns</li>
+                        <li>Use machine learning to detect anomalies</li>
+                        <li>Maintain audit logs for 1+ years</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="incident">
+                <h2>9.5 Incident Response Framework</h2>
+
+                <h3>The Incident Response Lifecycle</h3>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Phase</th>
+                        <th>Goal</th>
+                        <th>Activities</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Detection</strong></td>
+                        <td>Identify security incident</td>
+                        <td>Monitoring, alerts, user reports</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analysis</strong></td>
+                        <td>Understand scope and impact</td>
+                        <td>Timeline, root cause, systems affected</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Containment</strong></td>
+                        <td>Stop the attack</td>
+                        <td>Isolate systems, revoke credentials, block IPs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eradication</strong></td>
+                        <td>Remove the threat</td>
+                        <td>Delete malware, patch vulnerabilities</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recovery</strong></td>
+                        <td>Restore normal operations</td>
+                        <td>Restore from backups, validate systems</td>
+                    </tr>
+                </table>
+
+                <div class="success-box">
+                    <strong>✅ Incident Response Plan</strong>
+                    <div class="code-block">1. Prepare
+   - Establish IR team (roles, on-call rotation)
+   - Create playbooks for common incidents
+   - Set up forensics tools and backups
+
+2. Detect
+   - Monitoring alerts trigger
+   - User reports suspicious activity
+
+3. Respond
+   - IR team activates
+   - Initial triage and assessment
+   - Notification to relevant parties
+
+4. Recover
+   - Implement fixes
+   - Restore systems
+   - Verify threat is eliminated
+
+5. Review
+   - Post-incident meeting
+   - Document lessons learned
+   - Update playbooks
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="recovery">
+                <h2>9.6 Recovery & Lessons Learned</h2>
+
+                <h3>Post-Incident Activities</h3>
+
+                <div class="success-box">
+                    <strong>✅ Incident Report Contents</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Timeline:</strong> When did each event occur?</li>
+                        <li><strong>Impact:</strong> What was affected? How many users?</li>
+                        <li><strong>Root Cause:</strong> Why did it happen?</li>
+                        <li><strong>Response:</strong> What did we do? Timeline of actions</li>
+                        <li><strong>Lessons:</strong> What did we learn?</li>
+                        <li><strong>Actions:</strong> What will we do differently next time?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exercise-section" id="exercises">
+                <h2>📝 Practice Exercises</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 9.1</div>
+                    <div class="exercise-title">Designing IAM for LLM Application</div>
+                    <div class="exercise-difficulty">Intermediate</div>
+
+                    <p><strong>Task:</strong> Design an IAM system for an AI company with users, analysts, and admins. Define roles and permissions.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex9-1')">Show Answer</button>
+                    <div class="answer" id="ex9-1">
+                        <strong>✓ IAM Design:</strong>
+                        <p><strong>Roles:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li><strong>User:</strong> Read own data, use model API</li>
+                            <li><strong>Analyst:</strong> Read all data, create reports, export (max 10K rows)</li>
+                            <li><strong>Admin:</strong> Full access, user management</li>
+                            <li><strong>Auditor:</strong> Read-only access to all logs</li>
+                        </ul>
+                        <p><strong>Security Measures:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>MFA required for Admin accounts</li>
+                            <li>All actions logged</li>
+                            <li>Permissions reviewed quarterly</li>
+                            <li>Unused accounts disabled after 90 days</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">Exercise 9.2</div>
+                    <div class="exercise-title">Creating an Incident Response Plan</div>
+                    <div class="exercise-difficulty">Advanced</div>
+
+                    <p><strong>Task:</strong> Create an incident response plan for a data breach in your LLM application.</p>
+
+                    <button class="toggle-answer" onclick="toggleAnswer('ex9-2')">Show Answer</button>
+                    <div class="answer" id="ex9-2">
+                        <strong>✓ Incident Response Plan for Data Breach:</strong>
+                        <p><strong>Detection (0-1 hours)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Monitoring alert: Unusual data access detected</li>
+                            <li>Activate IR team immediately</li>
+                        </ul>
+                        <p><strong>Analysis (1-4 hours)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Determine what data was accessed</li>
+                            <li>Identify affected users</li>
+                            <li>Find root cause (compromised account, vulnerability, insider)</li>
+                        </ul>
+                        <p><strong>Containment (4-8 hours)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Revoke compromised credentials</li>
+                            <li>Patch vulnerability</li>
+                            <li>Isolate affected systems if needed</li>
+                        </ul>
+                        <p><strong>Recovery (8-24 hours)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Verify systems are secure</li>
+                            <li>Restore from clean backup</li>
+                            <li>Notify affected users (within 72 hours for GDPR)</li>
+                        </ul>
+                        <p><strong>Review (Day 2+)</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>Post-incident meeting</li>
+                            <li>Update security controls</li>
+                            <li>Update incident response plan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-nav">
+            <a href="module-08.html" class="nav-button secondary">← Previous Module</a>
+            <a href="index.html" class="nav-button secondary">Back to Index</a>
+            <a href="index.html" class="nav-button">Completion! Return to Index</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(id) {
+            const answerElement = document.getElementById(id);
+            answerElement.classList.toggle('show');
+            const button = event.target;
+            button.textContent = answerElement.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+        }
+    </script>
+</body>
+</html>
